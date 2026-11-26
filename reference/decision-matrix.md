@@ -1,6 +1,6 @@
 # SLO Decision Matrix (reference)
 
-The full version of the table in Step 6, from SRE Workbook Table 2-5. Use it in reviews.
+The full version of the table in Step 5, from SRE Workbook Table 2-5. Use it in reviews.
 *Toil* means repetitive manual work needed to keep the service running.
 
 | SLO | Toil | Users | Action |

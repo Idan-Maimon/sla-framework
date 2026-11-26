@@ -1,6 +1,6 @@
 # Service Level Agreement — `<Service name>`
 
-> Step 7. **One page**, in plain language for consumers. Write it only after the SLO has been met
+> Published when ready, after Step 5. **One page**, in plain language for consumers. Write it only after the SLO has been met
 > for about a quarter. Technical detail stays in the SLO document.
 
 | | |

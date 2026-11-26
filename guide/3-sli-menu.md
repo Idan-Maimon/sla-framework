@@ -34,7 +34,7 @@ Most services are a mix. A VM service, for example, is *provisioning* + *running
 | Storage | **Durability** | records written that can be read back ÷ records written |
 | Storage | **Latency** | I/O operations faster than threshold ÷ all operations |
 
-Support response times (P1/P2…) are not SLIs from telemetry. They come from the ticketing tool and belong in the **SLA** (Step 7).
+Support response times (P1/P2…) are not SLIs from telemetry. They come from the ticketing tool and belong in the **SLA** (published when ready, after Step 5).
 
 ## Where to measure
 

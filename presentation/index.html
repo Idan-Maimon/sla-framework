@@ -11,15 +11,21 @@
     :root {
       --accent: #1f5fae;
       --accent-soft: #e8f0fb;
+      --navy: #12324f;
       --good: #2e7d32;
+      --good-soft: #e8f5e9;
       --bad: #c62828;
+      --bad-soft: #fde3e3;
+      --warn: #e5712f;
+      --warn-soft: #fdeadf;
+      --line: #c7d1de;
       --muted: #5f6b7a;
       --r-heading-color: #12324f;
       --r-link-color: var(--accent);
-      --r-main-font-size: 34px;
+      --r-main-font-size: 32px;
     }
     .reveal h1, .reveal h2 { text-transform: none; letter-spacing: -0.01em; }
-    .reveal h2 { font-size: 1.6em; margin-bottom: 0.6em; }
+    .reveal h2 { font-size: 1.5em; margin-bottom: 0.5em; }
     .reveal .subtitle { color: var(--muted); font-size: 0.8em; }
     .reveal .small { font-size: 0.72em; color: var(--muted); }
     .reveal .accent { color: var(--accent); font-weight: 600; }
@@ -55,20 +61,7 @@
     .reveal table td { padding: 0.35em 0.7em; border-bottom: 1px solid #d6dde6; }
     .reveal table tr:nth-child(even) td { background: #f6f8fb; }
 
-    /* Budget bar */
-    .budget { width: 80%; margin: 0.6em auto; height: 1.1em; background: #e6e9ee; border-radius: 8px; overflow: hidden; display: flex; }
-    .budget span { display: block; height: 100%; }
-    .budget .used1 { width: 20%; background: #f2a33a; }
-    .budget .used2 { width: 30%; background: #e5712f; }
-    .budget .used3 { width: 5%; background: #c62828; }
 
-    /* Stack */
-    .stack { display: flex; flex-direction: column; gap: 0.25em; align-items: center; }
-    .stack div { border-radius: 10px; padding: 0.4em 1em; font-size: 0.8em; width: 85%; text-align: left; }
-    .stack .sli { background: #e8f0fb; }
-    .stack .slo { background: #c9dcf5; }
-    .stack .eb  { background: #fde7d4; }
-    .stack .sla { background: #12324f; color: #fff; }
 
     .reveal ul.checklist { list-style: none; font-size: 0.9em; text-align: left; margin-left: 0; }
     .reveal ul.checklist li { list-style: none; }
@@ -123,6 +116,81 @@
     .panel.active .col:nth-of-type(5) .chips > * { animation-delay: 0.60s; }
     @keyframes pop { from { opacity: 0; transform: scale(0.6) translateY(8px); } to { opacity: 1; transform: none; } }
     .step-driver { display: none; }
+
+    /* ---- scene + text layout (shared with the cloud architecture deck) ---- */
+    .qg-head { display: flex; align-items: center; gap: 0.5em; margin-bottom: 0.4em; }
+    .qg-id { background: var(--navy); color: #fff; font-weight: 700; font-size: 0.7em; padding: 0.15em 0.55em; border-radius: 8px; }
+    .qg-head h2 { margin: 0; }
+    .tag { margin-left: auto; font-size: 0.5em; font-weight: 600; padding: 0.3em 0.8em; border-radius: 999px; }
+    .tag.run { background: var(--good-soft); color: var(--good); }
+    .tag.built { background: var(--accent-soft); color: var(--accent); }
+    .qg-body { display: flex; gap: 0.8em; align-items: center; }
+    .scene { flex: 0 0 600px; background: #f7f9fc; border-radius: 16px; padding: 10px; }
+    .scene svg { display: block; width: 580px; height: 330px; }
+    .qg-text { flex: 1; text-align: left; font-size: 0.66em; }
+    .qg-text .statement { font-size: 1.05em; color: var(--navy); margin: 0 0 0.6em; line-height: 1.35; }
+    .qg-text ul { list-style: none; margin: 0; padding: 0; }
+    .qg-text li { margin: 0.45em 0; line-height: 1.3; display: grid; grid-template-columns: 6.4em 1fr; }
+    .qg-text li b { color: var(--accent); }
+    .qg-text li .eg { display: block; font-size: 0.85em; color: var(--muted); margin-top: 0.1em; }
+    .qg-text li b.good { color: var(--good); } .qg-text li b.bad { color: var(--bad); }
+    .qg-text .maps { margin-top: 0.8em; font-size: 0.8em; color: var(--muted); border-top: 1px solid #dfe5ee; padding-top: 0.5em; }
+
+    /* svg vocabulary */
+    .scene text { font-family: "Source Sans Pro", Helvetica, sans-serif; }
+    .lbl { font-size: 15px; font-weight: 600; fill: var(--navy); }
+    .sub { font-size: 12px; fill: var(--muted); }
+    .wht { font-size: 13px; font-weight: 700; fill: #fff; }
+
+    /* pop-in for cards, table rows and checklist while the slide is shown */
+    @keyframes pop { from { opacity: 0; transform: scale(0.7) translateY(10px); } to { opacity: 1; transform: none; } }
+    @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    .reveal section.present .cards .card { animation: pop 0.5s ease both; }
+    .reveal section.present .cards .card:nth-child(2) { animation-delay: .12s }
+    .reveal section.present .cards .card:nth-child(3) { animation-delay: .24s }
+    .reveal section.present table tbody tr { animation: rise 0.45s ease both; }
+    .reveal section.present table tbody tr:nth-child(2) { animation-delay: .15s }
+    .reveal section.present table tbody tr:nth-child(3) { animation-delay: .30s }
+    .reveal section.present table tbody tr:nth-child(4) { animation-delay: .45s }
+    .reveal section.present .checklist li { animation: rise 0.5s ease both; }
+    .reveal section.present .checklist li:nth-child(2) { animation-delay: .35s }
+    .reveal section.present .checklist li:nth-child(3) { animation-delay: .70s }
+    .reveal section.present .checklist li:nth-child(4) { animation-delay: 1.05s }
+
+    /* Four words scene, 9s: events appear, SLI needle settles inside the error budget */
+    .fw-cover { transform-box: fill-box; transform-origin: right; }
+    .reveal section.present .fw-cover { animation: fwcover 9s ease-in-out infinite; }
+    @keyframes fwcover { 0%, 4% { transform: scaleX(1) } 40%, 94% { transform: scaleX(0) } 100% { transform: scaleX(1) } }
+    .reveal section.present .fw-needle { animation: fwneedle 9s ease-in-out infinite; }
+    @keyframes fwneedle { 0%, 8% { transform: translateX(78px); opacity: 0 } 12% { opacity: 1 } 45%, 94% { transform: none; opacity: 1 } 100% { transform: translateX(78px); opacity: 0 } }
+    .fw-used { transform-box: fill-box; transform-origin: right; }
+    .reveal section.present .fw-used { animation: fwused 9s ease-in-out infinite; }
+    @keyframes fwused { 0%, 8% { transform: scaleX(0) } 45%, 94% { transform: scaleX(1) } 100% { transform: scaleX(0) } }
+    .fw-cap { opacity: 0; }
+    .reveal section.present .fw-cap { animation: fwcap 9s infinite; }
+    @keyframes fwcap { 0%, 48% { opacity: 0 } 53%, 92% { opacity: 1 } 97%, 100% { opacity: 0 } }
+
+    /* Error budget scene, 10s: budget burns down incident by incident */
+    .eb-line { stroke-dasharray: 621; stroke-dashoffset: 621; }
+    .reveal section.present .eb-line { animation: ebline 10s linear infinite; }
+    @keyframes ebline { 0%, 4% { stroke-dashoffset: 621 } 60%, 94% { stroke-dashoffset: 0 } 100% { stroke-dashoffset: 621; opacity: 0 } }
+    .eb-i1, .eb-i2, .eb-i3, .eb-ok { opacity: 0; }
+    .reveal section.present .eb-i1 { animation: ebi1 10s infinite; }
+    .reveal section.present .eb-i2 { animation: ebi2 10s infinite; }
+    .reveal section.present .eb-i3 { animation: ebi3 10s infinite; }
+    .reveal section.present .eb-ok { animation: ebok 10s infinite; }
+    @keyframes ebi1 { 0%, 11% { opacity: 0 } 14%, 94% { opacity: 1 } 98%, 100% { opacity: 0 } }
+    @keyframes ebi2 { 0%, 27% { opacity: 0 } 30%, 94% { opacity: 1 } 98%, 100% { opacity: 0 } }
+    @keyframes ebi3 { 0%, 44% { opacity: 0 } 47%, 94% { opacity: 1 } 98%, 100% { opacity: 0 } }
+    @keyframes ebok { 0%, 60% { opacity: 0 } 65%, 94% { opacity: 1 } 98%, 100% { opacity: 0 } }
+
+    /* respect reduced motion: show the end state, no movement */
+    @media (prefers-reduced-motion: reduce) {
+      .reveal section * { animation: none !important; }
+      .fw-cover { transform: scaleX(0); }
+      .eb-line { stroke-dashoffset: 0; }
+      .fw-cap, .eb-i1, .eb-i2, .eb-i3, .eb-ok { opacity: 1; }
+    }
   </style>
 </head>
 <body>
@@ -131,7 +199,7 @@
 
   <!-- 1. Title -->
   <section>
-    <h1>SLO &amp; SLA Framework</h1>
+    <h1 style="font-size:2.2em">SLO &amp; SLA Framework</h1>
     <p class="subtitle">A simple, standard way to define, measure and promise service reliability</p>
     <p class="small">Based on the Google SRE Workbook — <em>Implementing SLOs</em></p>
     <aside class="notes">
@@ -156,27 +224,105 @@
   <!-- 3. Four words -->
   <section>
     <h2>Four words</h2>
-    <div class="stack">
-      <div class="sli"><b>SLI</b> — what we measure: <em>good events ÷ total events</em><br><span class="small">"VM creates that were running within 5 min ÷ all VM creates"</span></div>
-      <div class="slo"><b>SLO</b> — the internal target<br><span class="small">"99% over a rolling 4 weeks"</span></div>
-      <div class="eb"><b>Error budget</b> — the failure we're allowed = 100% − SLO<br><span class="small">"1% of creates may fail or be slow"</span></div>
-      <div class="sla"><b>SLA</b> — the promise to consumers, looser than the SLO<br><span class="small" style="color:#cfd8e3">"97% per month, P1 response 15 min"</span></div>
+    <div class="qg-body">
+      <div class="scene">
+        <svg viewBox="0 0 600 340" role="img" aria-label="VM creates appear as good or bad dots; the SLI needle settles above the SLO, inside the error budget, well above the SLA">
+          <text class="lbl" x="40" y="32">VM creates over 4 weeks</text>
+          <circle cx="408" cy="27" r="6" fill="#2e7d32"/><text class="sub" x="419" y="31">good</text>
+          <circle cx="468" cy="27" r="6" fill="#c62828"/><text class="sub" x="479" y="31">bad (failed or slow)</text>
+          <g>
+            <circle cx="48" cy="58" r="6.5" fill="#2e7d32"/> <circle cx="69" cy="58" r="6.5" fill="#2e7d32"/> <circle cx="90" cy="58" r="6.5" fill="#2e7d32"/> <circle cx="111" cy="58" r="6.5" fill="#2e7d32"/> <circle cx="132" cy="58" r="6.5" fill="#2e7d32"/> <circle cx="153" cy="58" r="6.5" fill="#2e7d32"/> <circle cx="174" cy="58" r="6.5" fill="#2e7d32"/> <circle cx="195" cy="58" r="6.5" fill="#2e7d32"/> <circle cx="216" cy="58" r="6.5" fill="#2e7d32"/> <circle cx="237" cy="58" r="6.5" fill="#2e7d32"/> <circle cx="258" cy="58" r="6.5" fill="#2e7d32"/> <circle cx="279" cy="58" r="6.5" fill="#2e7d32"/> <circle cx="300" cy="58" r="6.5" fill="#2e7d32"/> <circle cx="321" cy="58" r="6.5" fill="#2e7d32"/> <circle cx="342" cy="58" r="6.5" fill="#2e7d32"/> <circle cx="363" cy="58" r="6.5" fill="#2e7d32"/> <circle cx="384" cy="58" r="6.5" fill="#2e7d32"/> <circle cx="405" cy="58" r="6.5" fill="#c62828"/> <circle cx="426" cy="58" r="6.5" fill="#2e7d32"/> <circle cx="447" cy="58" r="6.5" fill="#2e7d32"/> <circle cx="468" cy="58" r="6.5" fill="#2e7d32"/> <circle cx="489" cy="58" r="6.5" fill="#2e7d32"/> <circle cx="510" cy="58" r="6.5" fill="#2e7d32"/> <circle cx="531" cy="58" r="6.5" fill="#2e7d32"/> <circle cx="552" cy="58" r="6.5" fill="#2e7d32"/>
+            <circle cx="48" cy="78" r="6.5" fill="#2e7d32"/> <circle cx="69" cy="78" r="6.5" fill="#2e7d32"/> <circle cx="90" cy="78" r="6.5" fill="#2e7d32"/> <circle cx="111" cy="78" r="6.5" fill="#2e7d32"/> <circle cx="132" cy="78" r="6.5" fill="#2e7d32"/> <circle cx="153" cy="78" r="6.5" fill="#2e7d32"/> <circle cx="174" cy="78" r="6.5" fill="#2e7d32"/> <circle cx="195" cy="78" r="6.5" fill="#2e7d32"/> <circle cx="216" cy="78" r="6.5" fill="#2e7d32"/> <circle cx="237" cy="78" r="6.5" fill="#2e7d32"/> <circle cx="258" cy="78" r="6.5" fill="#2e7d32"/> <circle cx="279" cy="78" r="6.5" fill="#2e7d32"/> <circle cx="300" cy="78" r="6.5" fill="#2e7d32"/> <circle cx="321" cy="78" r="6.5" fill="#2e7d32"/> <circle cx="342" cy="78" r="6.5" fill="#2e7d32"/> <circle cx="363" cy="78" r="6.5" fill="#2e7d32"/> <circle cx="384" cy="78" r="6.5" fill="#2e7d32"/> <circle cx="405" cy="78" r="6.5" fill="#2e7d32"/> <circle cx="426" cy="78" r="6.5" fill="#2e7d32"/> <circle cx="447" cy="78" r="6.5" fill="#2e7d32"/> <circle cx="468" cy="78" r="6.5" fill="#2e7d32"/> <circle cx="489" cy="78" r="6.5" fill="#2e7d32"/> <circle cx="510" cy="78" r="6.5" fill="#2e7d32"/> <circle cx="531" cy="78" r="6.5" fill="#2e7d32"/> <circle cx="552" cy="78" r="6.5" fill="#2e7d32"/>
+            <circle cx="48" cy="98" r="6.5" fill="#2e7d32"/> <circle cx="69" cy="98" r="6.5" fill="#2e7d32"/> <circle cx="90" cy="98" r="6.5" fill="#2e7d32"/> <circle cx="111" cy="98" r="6.5" fill="#2e7d32"/> <circle cx="132" cy="98" r="6.5" fill="#2e7d32"/> <circle cx="153" cy="98" r="6.5" fill="#2e7d32"/> <circle cx="174" cy="98" r="6.5" fill="#c62828"/> <circle cx="195" cy="98" r="6.5" fill="#2e7d32"/> <circle cx="216" cy="98" r="6.5" fill="#2e7d32"/> <circle cx="237" cy="98" r="6.5" fill="#2e7d32"/> <circle cx="258" cy="98" r="6.5" fill="#2e7d32"/> <circle cx="279" cy="98" r="6.5" fill="#2e7d32"/> <circle cx="300" cy="98" r="6.5" fill="#2e7d32"/> <circle cx="321" cy="98" r="6.5" fill="#2e7d32"/> <circle cx="342" cy="98" r="6.5" fill="#2e7d32"/> <circle cx="363" cy="98" r="6.5" fill="#2e7d32"/> <circle cx="384" cy="98" r="6.5" fill="#2e7d32"/> <circle cx="405" cy="98" r="6.5" fill="#2e7d32"/> <circle cx="426" cy="98" r="6.5" fill="#2e7d32"/> <circle cx="447" cy="98" r="6.5" fill="#2e7d32"/> <circle cx="468" cy="98" r="6.5" fill="#2e7d32"/> <circle cx="489" cy="98" r="6.5" fill="#2e7d32"/> <circle cx="510" cy="98" r="6.5" fill="#2e7d32"/> <circle cx="531" cy="98" r="6.5" fill="#2e7d32"/> <circle cx="552" cy="98" r="6.5" fill="#2e7d32"/>
+            <circle cx="48" cy="118" r="6.5" fill="#2e7d32"/> <circle cx="69" cy="118" r="6.5" fill="#2e7d32"/> <circle cx="90" cy="118" r="6.5" fill="#2e7d32"/> <circle cx="111" cy="118" r="6.5" fill="#2e7d32"/> <circle cx="132" cy="118" r="6.5" fill="#2e7d32"/> <circle cx="153" cy="118" r="6.5" fill="#2e7d32"/> <circle cx="174" cy="118" r="6.5" fill="#2e7d32"/> <circle cx="195" cy="118" r="6.5" fill="#2e7d32"/> <circle cx="216" cy="118" r="6.5" fill="#2e7d32"/> <circle cx="237" cy="118" r="6.5" fill="#2e7d32"/> <circle cx="258" cy="118" r="6.5" fill="#2e7d32"/> <circle cx="279" cy="118" r="6.5" fill="#2e7d32"/> <circle cx="300" cy="118" r="6.5" fill="#2e7d32"/> <circle cx="321" cy="118" r="6.5" fill="#2e7d32"/> <circle cx="342" cy="118" r="6.5" fill="#2e7d32"/> <circle cx="363" cy="118" r="6.5" fill="#2e7d32"/> <circle cx="384" cy="118" r="6.5" fill="#2e7d32"/> <circle cx="405" cy="118" r="6.5" fill="#2e7d32"/> <circle cx="426" cy="118" r="6.5" fill="#2e7d32"/> <circle cx="447" cy="118" r="6.5" fill="#2e7d32"/> <circle cx="468" cy="118" r="6.5" fill="#2e7d32"/> <circle cx="489" cy="118" r="6.5" fill="#2e7d32"/> <circle cx="510" cy="118" r="6.5" fill="#2e7d32"/> <circle cx="531" cy="118" r="6.5" fill="#2e7d32"/> <circle cx="552" cy="118" r="6.5" fill="#2e7d32"/>
+          </g>
+          <rect class="fw-cover" x="36" y="46" width="524" height="84" fill="#f7f9fc"/>
+
+          <!-- scale 96% .. 100%: x = 40 + (v-96)*130 -->
+          <rect x="40" y="200" width="130" height="36" fill="#fde3e3"/>
+          <rect x="170" y="200" width="260" height="36" fill="#eef1f5"/>
+          <rect x="430" y="200" width="130" height="36" fill="#fdeadf"/>
+          <rect class="fw-used" x="482" y="200" width="78" height="36" fill="#e5712f"/>
+          <rect x="40" y="200" width="520" height="36" rx="0" fill="none" stroke="#c7d1de" stroke-width="2"/>
+          <text class="sub" x="105" y="223" text-anchor="middle" style="fill:#c62828;font-weight:600">SLA broken</text>
+          <text class="sub" x="300" y="223" text-anchor="middle">SLO missed, SLA kept</text>
+          <text class="sub" x="456" y="223" text-anchor="middle" style="fill:#9a4a1c;font-weight:600">budget</text>
+
+          <line x1="170" y1="186" x2="170" y2="250" stroke="#12324f" stroke-width="3" stroke-dasharray="5 4"/>
+          <line x1="430" y1="186" x2="430" y2="250" stroke="#1f5fae" stroke-width="3"/>
+          <text class="lbl" x="170" y="270" text-anchor="middle">SLA 97%</text>
+          <text class="lbl" x="430" y="270" text-anchor="middle" style="fill:#1f5fae">SLO 99%</text>
+          <text class="sub" x="40" y="270" text-anchor="middle">96%</text>
+          <text class="sub" x="560" y="270" text-anchor="middle">100%</text>
+
+          <g class="fw-needle">
+            <polygon points="482,198 474,184 490,184" fill="#12324f"/>
+            <rect x="437" y="152" width="90" height="28" rx="14" fill="#12324f"/>
+            <text class="wht" x="482" y="171" text-anchor="middle">SLI 99.4%</text>
+          </g>
+
+          <g class="fw-cap">
+            <rect x="150" y="290" width="300" height="34" rx="12" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+            <text x="300" y="312" text-anchor="middle" style="font-size:15px;font-weight:700;fill:#2e7d32">SLO met ✓ · 60% of the budget used</text>
+          </g>
+        </svg>
+      </div>
+      <div class="qg-text">
+        <ul>
+          <li><b>SLI</b><span>what we measure: <em>good events ÷ total events</em><span class="eg">"VM creates that were running within 5 min ÷ all VM creates"</span></span></li>
+          <li><b>SLO</b><span>the internal target<span class="eg">"99% over a rolling 4 weeks"</span></span></li>
+          <li><b>Error budget</b><span>the failure we're allowed = 100% − SLO<span class="eg">"1% of creates may fail or be slow"</span></span></li>
+          <li><b>SLA</b><span>the promise to consumers, looser than the SLO<span class="eg">"97% per month, P1 response 15 min"</span></span></li>
+        </ul>
+      </div>
     </div>
     <aside class="notes">
       SLI is a percentage, always the same shape, so dashboards and alerts are reusable.
       SLA is always looser than SLO, so we react before we break a promise. 100% is the wrong target.
+      In the animation: each dot is a VM create; the SLI lands above the SLO, and the gap between the SLI and 100% is the budget used.
     </aside>
   </section>
 
   <!-- 4. Error budget -->
   <section>
     <h2>The error budget decides</h2>
-    <p style="font-size:0.85em">SLO 99.5% over 4 weeks → budget = <b>3 h 22 min</b> of downtime</p>
-    <div class="budget"><span class="used1"></span><span class="used2"></span><span class="used3"></span></div>
-    <p class="small">Storage blip 40 min · bad upgrade 1 h · node failure 10 min → 55% used</p>
-    <div class="cards" style="margin-top:0.8em">
-      <div class="card" style="border-top-color:var(--good)"><h3 class="good">Budget left</h3><p>Ship features, upgrade, experiment. Unused budget is wasted.</p></div>
-      <div class="card" style="border-top-color:var(--bad)"><h3 class="bad">Budget gone</h3><p>Pause risky changes, fix reliability until it recovers.</p></div>
+    <div class="qg-body">
+      <div class="scene">
+        <svg viewBox="0 0 600 340" role="img" aria-label="Error budget left over 4 weeks: a storage blip, a bad upgrade and a node failure use 55% of it, 45% is left so features keep shipping">
+          <text class="lbl" x="20" y="30">Error budget left · 3 h 22 min over 4 weeks</text>
+          <!-- plot: x 60..560 = 28 days, y 50 = 100% .. 270 = 0% -->
+          <rect x="60" y="250" width="500" height="20" fill="#fde3e3"/>
+          <text class="sub" x="310" y="264" text-anchor="middle" style="fill:#c62828;font-weight:600">budget gone → pause risky changes</text>
+          <line x1="60" y1="50" x2="60" y2="270" stroke="#c7d1de" stroke-width="2"/>
+          <line x1="60" y1="270" x2="560" y2="270" stroke="#c62828" stroke-width="2"/>
+          <line x1="60" y1="160" x2="560" y2="160" stroke="#dfe5ee" stroke-width="1" stroke-dasharray="4 4"/>
+          <text class="sub" x="52" y="54" text-anchor="end">100%</text>
+          <text class="sub" x="52" y="164" text-anchor="end">50%</text>
+          <text class="sub" x="52" y="274" text-anchor="end">0%</text>
+          <text class="sub" x="122" y="292" text-anchor="middle">Week 1</text><text class="sub" x="247" y="292" text-anchor="middle">Week 2</text>
+          <text class="sub" x="372" y="292" text-anchor="middle">Week 3</text><text class="sub" x="497" y="292" text-anchor="middle">Week 4</text>
+
+          <path class="eb-line" d="M60 50 H149 V94 H274 V160 H417 V171 H560" fill="none" stroke="#1f5fae" stroke-width="4" stroke-linejoin="round"/>
+
+          <g class="eb-i1"><circle cx="149" cy="94" r="6" fill="#f2a33a"/><rect x="157" y="64" width="150" height="24" rx="12" fill="#f2a33a"/>
+            <text class="wht" x="232" y="81" text-anchor="middle">Storage blip · 40 min</text></g>
+          <g class="eb-i2"><circle cx="274" cy="160" r="6" fill="#e5712f"/><rect x="282" y="122" width="140" height="24" rx="12" fill="#e5712f"/>
+            <text class="wht" x="352" y="139" text-anchor="middle">Bad upgrade · 1 h</text></g>
+          <g class="eb-i3"><circle cx="417" cy="171" r="6" fill="#c62828"/><rect x="400" y="183" width="155" height="24" rx="12" fill="#c62828"/>
+            <text class="wht" x="477" y="200" text-anchor="middle">Node failure · 10 min</text></g>
+
+          <g class="eb-ok"><rect x="120" y="302" width="360" height="32" rx="12" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+            <text x="300" y="323" text-anchor="middle" style="font-size:15px;font-weight:700;fill:#2e7d32">55% used · 45% left → keep shipping ✓</text></g>
+        </svg>
+      </div>
+      <div class="qg-text">
+        <p class="statement">SLO 99.5% over 4 weeks → budget = <b>3 h 22 min</b> of downtime</p>
+        <ul>
+          <li><b class="good">Budget left</b><span>Ship features, upgrade, experiment. Unused budget is wasted.</span></li>
+          <li><b class="bad">Budget gone</b><span>Pause risky changes, fix reliability until it recovers.</span></li>
+        </ul>
+        <p class="maps">Storage blip 40 min · bad upgrade 1 h · node failure 10 min → 55% used</p>
+      </div>
     </div>
     <aside class="notes">
       This is the core idea: data, not opinion, decides between features and reliability.
@@ -184,70 +330,58 @@
     </aside>
   </section>
 
-  <!-- 5. Seven steps — who does what -->
+  <!-- 5. Five steps — who does what -->
   <section id="steps-slide">
-    <h2 style="margin-bottom:0.3em">Seven steps — who does what</h2>
+    <h2 style="margin-bottom:0.3em">Five steps — who does what</h2>
 
     <div class="track">
       <div class="track-line"><div class="track-fill"></div></div>
-      <div class="node" data-i="0"><span>1</span><em>Users</em></div>
-      <div class="node" data-i="1"><span>2</span><em>SLIs</em></div>
-      <div class="node" data-i="2"><span>3</span><em>SLOs</em></div>
-      <div class="node" data-i="3"><span>4</span><em>Agree</em></div>
-      <div class="node" data-i="4"><span>5</span><em>Watch</em></div>
-      <div class="node" data-i="5"><span>6</span><em>Review</em></div>
-      <div class="node" data-i="6"><span>7</span><em>SLA</em></div>
+      <div class="node" data-i="0"><span>1</span><em>Create</em></div>
+      <div class="node" data-i="1"><span>2</span><em>Build &amp; measure</em></div>
+      <div class="node" data-i="2"><span>3</span><em>Approve</em></div>
+      <div class="node" data-i="3"><span>4</span><em>Watch</em></div>
+      <div class="node" data-i="4"><span>5</span><em>Review</em></div>
+      <div class="node" data-i="5"><span>★</span><em>SLA</em></div>
     </div>
 
     <div class="panels">
       <div class="panel" data-i="0">
-        <p class="ptitle"><b>Step 1 · Users</b> — who uses the service, and what do they do with it?</p>
+        <p class="ptitle"><b>Step 1 · Create the SLO document</b> — who are the users, and what do we measure?</p>
         <div class="cols">
-          <div class="col"><h4>Who does it</h4><div class="chips"><span class="chip r-so">Service owner</span><span class="chip r-dev">Team engineers</span></div><p class="hint">interview <span class="chip r-usr sm">Users</span></p></div>
+          <div class="col"><h4>Who does it</h4><div class="chips"><span class="chip r-arc">Architect</span><span class="chip r-so">Service owner</span></div><p class="hint">interview <span class="chip r-usr sm">Users</span></p></div>
           <div class="arrow2">➜</div>
-          <div class="col"><h4>Produces</h4><div class="chips"><span class="doc">Users &amp; key tasks</span><span class="doc">Service diagram</span></div></div>
+          <div class="col"><h4>Produces</h4><div class="chips"><span class="doc">Service overview</span><span class="doc">Requirements (R1…)</span><span class="doc">≤ 5 SLIs (S1…)</span></div></div>
           <div class="arrow2">➜</div>
-          <div class="col"><h4>Approved by</h4><div class="chips"><span class="none">No sign-off yet</span></div><p class="hint">checked at Step 4</p></div>
+          <div class="col"><h4>Approved by</h4><div class="chips"><span class="none">No sign-off yet</span></div><p class="hint">approved at Step 3</p></div>
         </div>
       </div>
 
       <div class="panel" data-i="1">
-        <p class="ptitle"><b>Step 2 · SLIs</b> — what do we measure to know users are happy?</p>
+        <p class="ptitle"><b>Step 2 · Build and measure for SLO targets</b> — what target is good enough?</p>
         <div class="cols">
-          <div class="col"><h4>Who does it</h4><div class="chips"><span class="chip r-dev">Developers</span><span class="chip r-ops">On-call / SRE</span></div></div>
+          <div class="col"><h4>Who does it</h4><div class="chips"><span class="chip r-arc">Architect</span><span class="chip r-so">Service owner</span></div><p class="hint">4 weeks of data, rounded down</p></div>
           <div class="arrow2">➜</div>
-          <div class="col"><h4>Produces</h4><div class="chips"><span class="doc">≤ 5 SLIs</span><span class="doc">Queries / probes</span></div></div>
+          <div class="col"><h4>Produces</h4><div class="chips"><span class="doc">Queries / probes</span><span class="doc">SLO targets</span><span class="doc">Error budgets</span><span class="doc">Rationale</span><span class="doc key">Error budget policy</span></div></div>
           <div class="arrow2">➜</div>
-          <div class="col"><h4>Approved by</h4><div class="chips"><span class="none">No sign-off yet</span></div><p class="hint">reviewed by <span class="chip r-arc sm">Architect</span> at Step 4</p></div>
+          <div class="col"><h4>Approved by</h4><div class="chips"><span class="none">No sign-off yet</span></div><p class="hint">approved at Step 3</p></div>
         </div>
       </div>
 
       <div class="panel" data-i="2">
-        <p class="ptitle"><b>Step 3 · SLOs</b> — what target is good enough?</p>
+        <p class="ptitle"><b>Step 3 · Send for approval</b> — do the people who build and run it accept the targets and the consequences?</p>
         <div class="cols">
-          <div class="col"><h4>Who does it</h4><div class="chips"><span class="chip r-dev">Developers</span><span class="chip r-ops">On-call / SRE</span></div><p class="hint">guided by <span class="chip r-so sm">Service owner</span></p></div>
+          <div class="col"><h4>Who does it</h4><div class="chips"><span class="chip r-dev">Dev lead</span><span class="chip r-ops">On-call lead</span></div><p class="hint">reviewers confirm, in one meeting with the authors</p></div>
           <div class="arrow2">➜</div>
-          <div class="col"><h4>Produces</h4><div class="chips"><span class="doc">Starter targets</span><span class="doc">Error budgets</span><span class="doc">Rationale</span></div></div>
+          <div class="col"><h4>Produces</h4><div class="chips"><span class="doc key">SLO document</span><span class="doc key">Error budget policy</span><span class="doc">Revisit date</span></div></div>
           <div class="arrow2">➜</div>
-          <div class="col"><h4>Approved by</h4><div class="chips"><span class="none">No sign-off yet</span></div><p class="hint">signed at Step 4</p></div>
+          <div class="col"><h4>Approved by</h4><div class="chips"><span class="chip r-dm">Section leader</span></div><p class="hint">settles disagreements · stored in git next to the code</p></div>
         </div>
       </div>
 
       <div class="panel" data-i="3">
-        <p class="ptitle"><b>Step 4 · Agree</b> — does everyone accept the targets and the consequences?</p>
+        <p class="ptitle"><b>Step 4 · Watch</b> — are we on track right now?</p>
         <div class="cols">
-          <div class="col"><h4>Who does it</h4><div class="chips"><span class="chip r-so">Service owner</span></div><p class="hint">leads the agreement</p></div>
-          <div class="arrow2">➜</div>
-          <div class="col"><h4>Produces</h4><div class="chips"><span class="doc key">SLO document</span><span class="doc key">Error budget policy</span></div></div>
-          <div class="arrow2">➜</div>
-          <div class="col"><h4>Approved by</h4><div class="chips"><span class="chip r-so">Service owner</span><span class="chip r-dev">Developers</span><span class="chip r-ops">On-call / SRE</span></div><p class="hint">reviewed by <span class="chip r-arc sm">Architect</span> · disputes → <span class="chip r-dm sm">Dept. manager</span></p></div>
-        </div>
-      </div>
-
-      <div class="panel" data-i="4">
-        <p class="ptitle"><b>Step 5 · Watch</b> — are we on track right now?</p>
-        <div class="cols">
-          <div class="col"><h4>Who does it</h4><div class="chips"><span class="chip r-ops">On-call / SRE</span></div></div>
+          <div class="col"><h4>Who does it</h4><div class="chips"><span class="chip r-ops">On-call</span></div></div>
           <div class="arrow2">➜</div>
           <div class="col"><h4>Produces</h4><div class="chips"><span class="doc">SLO dashboard</span><span class="doc">Error budget alerts</span></div></div>
           <div class="arrow2">➜</div>
@@ -255,47 +389,47 @@
         </div>
       </div>
 
-      <div class="panel" data-i="5">
-        <p class="ptitle"><b>Step 6 · Review</b> — are the targets still right?</p>
+      <div class="panel" data-i="4">
+        <p class="ptitle"><b>Step 5 · Review and improve</b> — are the targets still right? <span class="hint">(loops back to Step 4)</span></p>
         <div class="cols">
-          <div class="col"><h4>Who does it</h4><div class="chips"><span class="chip r-so">Service owner</span><span class="chip r-dev">Developers</span><span class="chip r-ops">On-call / SRE</span></div><p class="hint">monthly, then quarterly</p></div>
+          <div class="col"><h4>Who does it</h4><div class="chips"><span class="chip r-arc">Architect</span><span class="chip r-so">Service owner</span></div><p class="hint">on the revisit date: monthly, then quarterly</p></div>
           <div class="arrow2">➜</div>
-          <div class="col"><h4>Produces</h4><div class="chips"><span class="doc">New SLO doc version</span><span class="doc">Change log entry</span></div></div>
+          <div class="col"><h4>Produces</h4><div class="chips"><span class="doc">New SLO doc version</span><span class="doc">Change log entry</span><span class="doc">New revisit date</span></div></div>
           <div class="arrow2">➜</div>
-          <div class="col"><h4>Approved by</h4><div class="chips"><span class="chip r-so">Service owner</span><span class="chip r-dev">Developers</span><span class="chip r-ops">On-call / SRE</span></div><p class="hint">same three sign-offs as Step 4</p></div>
+          <div class="col"><h4>Approved by</h4><div class="chips"><span class="chip r-dm">Section leader</span></div><p class="hint">reviewers confirm if targets changed</p></div>
         </div>
       </div>
 
-      <div class="panel" data-i="6">
-        <p class="ptitle"><b>Step 7 · SLA</b> — what do we promise consumers? <span class="hint">(after ~1 quarter of meeting the SLO)</span></p>
+      <div class="panel" data-i="5">
+        <p class="ptitle"><b>When ready · Publish the SLA</b> — what do we promise consumers? <span class="hint">(after ~1 quarter of meeting the SLO)</span></p>
         <div class="cols">
-          <div class="col"><h4>Who does it</h4><div class="chips"><span class="chip r-so">Service owner</span></div></div>
+          <div class="col"><h4>Who does it</h4><div class="chips"><span class="chip r-arc">Architect</span><span class="chip r-so">Service owner</span></div><p class="hint">agreed with <span class="chip r-usr sm">Consumer reps</span></p></div>
           <div class="arrow2">➜</div>
           <div class="col"><h4>Produces</h4><div class="chips"><span class="doc key">One-page SLA</span><span class="doc">Monthly SLA report</span></div></div>
           <div class="arrow2">➜</div>
-          <div class="col"><h4>Approved by</h4><div class="chips"><span class="chip r-so">Service owner</span><span class="chip r-usr">Consumer reps</span></div><p class="hint">then published in the service catalog</p></div>
+          <div class="col"><h4>Approved by</h4><div class="chips"><span class="chip r-dm">Section leader</span></div><p class="hint">then published in the service catalog</p></div>
         </div>
       </div>
     </div>
 
     <div class="legend">
-      <span><span class="chip r-so">Service owner</span> <span class="lt">team manager</span></span>
-      <span><span class="chip r-dev">Developers</span> <span class="lt">build it</span></span>
-      <span><span class="chip r-ops">On-call / SRE</span> <span class="lt">run it</span></span>
-      <span><span class="chip r-arc">Architect</span> <span class="lt">reviews</span></span>
+      <span><span class="chip r-arc">Architect</span> <span class="chip r-so">Service owner</span> <span class="lt">authors</span></span>
+      <span><span class="chip r-dev">Dev lead</span> <span class="chip r-ops">On-call lead</span> <span class="lt">reviewers</span></span>
+      <span><span class="chip r-dm">Section leader</span> <span class="lt">approver</span></span>
       <span><span class="chip r-usr">Users / consumers</span></span>
-      <span><span class="chip r-dm">Dept. manager</span> <span class="lt">escalation</span></span>
     </div>
 
     <!-- invisible drivers: each → press reveals the next step -->
     <span class="fragment step-driver"></span><span class="fragment step-driver"></span><span class="fragment step-driver"></span>
-    <span class="fragment step-driver"></span><span class="fragment step-driver"></span><span class="fragment step-driver"></span>
+    <span class="fragment step-driver"></span><span class="fragment step-driver"></span>
 
     <aside class="notes">
       Press → to walk through the steps. For each: who does the work, what they produce, who signs it off.
-      Steps 1–3 are working steps; the formal sign-off happens once, at Step 4, by three parties
-      (service owner, developers, on-call) with an architect reviewing. The department manager is only
-      involved when the three parties disagree. Step 7 adds consumer representatives.
+      The process is filling in one document, the SLO document. The authors (architect + service owner)
+      fill it in at Steps 1–2. At Step 3 the dev lead and on-call lead confirm the targets and the error
+      budget policy, and the section leader approves; the section leader also settles disagreements.
+      Steps 4 and 5 are a loop: watch, review, update the document, watch again. The SLA comes last,
+      once the SLOs have been met for about a quarter, agreed with consumer representatives.
     </aside>
   </section>
 
@@ -325,11 +459,12 @@
   <section>
     <h2>Example — VM-as-a-Service</h2>
     <table>
-      <thead><tr><th>User task</th><th>SLI</th><th>Measured</th><th>SLO</th><th>SLA</th></tr></thead>
+      <thead><tr><th>ID</th><th>Category</th><th>SLI</th><th>Measured</th><th>SLO</th><th>SLA</th></tr></thead>
       <tbody>
-        <tr><td>Create a VM</td><td>Running within 5 min</td><td>99.29%</td><td>99%</td><td>97%</td></tr>
-        <tr><td>Create a VM</td><td>Running within 2.5 min</td><td>p90 = 2 m 10 s</td><td>90%</td><td>—</td></tr>
-        <tr><td>My VM keeps running</td><td>VM reachable</td><td>99.71%</td><td>99.5%</td><td>99%</td></tr>
+        <tr><td>S1</td><td>R1 Provision</td><td>Success: reached Running</td><td>99.71%</td><td>99.5%</td><td>—</td></tr>
+        <tr><td>S2</td><td>R1 Provision</td><td>Speed: Running within 5 min</td><td>99.29%</td><td>99%</td><td>97%</td></tr>
+        <tr><td>S2</td><td>R1 Provision</td><td>Speed: Running within 2.5 min</td><td>p90 = 2 m 10 s</td><td>90%</td><td>—</td></tr>
+        <tr><td>S3</td><td>Availability</td><td>Uptime: VM reachable</td><td>99.71%</td><td>99.5%</td><td>99%</td></tr>
       </tbody>
     </table>
     <p class="small" style="margin-top:1em">Dependencies (cluster × storage × network) cap uptime at ≈ 99.75% → 99.9% not realistic today<br><em>Illustrative numbers</em></p>
@@ -386,14 +521,14 @@
   function updateSteps() {
     const slide = document.getElementById('steps-slide');
     if (!slide) return;
-    const i = slide.querySelectorAll('.step-driver.visible').length;   // 0..6
+    const i = slide.querySelectorAll('.step-driver.visible').length;   // 0..5
     slide.querySelectorAll('.node').forEach(n => {
       const k = +n.dataset.i;
       n.classList.toggle('done', k < i);
       n.classList.toggle('current', k === i);
     });
     slide.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', +p.dataset.i === i));
-    slide.querySelector('.track-fill').style.width = (i / 6 * 100) + '%';
+    slide.querySelector('.track-fill').style.width = (i / 5 * 100) + '%';
   }
   ['ready', 'slidechanged', 'fragmentshown', 'fragmenthidden'].forEach(e => Reveal.on(e, updateSteps));
 

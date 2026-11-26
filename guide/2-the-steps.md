@@ -47,7 +47,7 @@ you'll measure the wrong things.
    Typically **R1 Provision**, **R2 Modify**, **R3 Upgrade** and **R4 Decommission**. Then ask users
    which ones matter most to them.
 5. Draw a **simple diagram**: main components, how requests flow, and the critical dependencies.
-6. Decide **what to measure**. Each row of the SLI table has a **category**: either an
+6. Decide **what to measure**. Each row of the SLI table has a **category**: either a
    **requirement**, or **Availability** for the service while it runs. Each category raises two
    questions, and each question is one candidate SLI:
 

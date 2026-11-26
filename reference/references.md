@@ -4,11 +4,11 @@
 
 | Source | Use |
 |---|---|
-| **SRE Workbook ch. 2 — Implementing SLOs** · <https://sre.google/workbook/implementing-slos/> | The method: Steps 1–6 follow this chapter |
+| **SRE Workbook ch. 2 — Implementing SLOs** · <https://sre.google/workbook/implementing-slos/> | The method: Steps 1–5 follow this chapter |
 | SRE Workbook App. A — Example SLO Document · <https://sre.google/workbook/slo-document/> | Basis of `templates/slo-document.md` |
 | SRE Workbook App. B — Example Error Budget Policy · <https://sre.google/workbook/error-budget-policy/> | Basis of `templates/error-budget-policy.md` |
-| SRE Workbook ch. 5 — Alerting on SLOs · <https://sre.google/workbook/alerting-on-slos/> | Step 5: burn-rate alerts |
-| SRE Book ch. 4 — Service Level Objectives · <https://sre.google/sre-book/service-level-objectives/> | SLI/SLO/SLA definitions; SLA looser than SLO (Step 7) |
+| SRE Workbook ch. 5 — Alerting on SLOs · <https://sre.google/workbook/alerting-on-slos/> | Step 4: burn-rate alerts |
+| SRE Book ch. 4 — Service Level Objectives · <https://sre.google/sre-book/service-level-objectives/> | SLI/SLO/SLA definitions; SLA looser than SLO (publish the SLA) |
 | SRE Book ch. 3 — Embracing Risk · <https://sre.google/sre-book/embracing-risk/> | Why 100% is the wrong target; error budgets |
 
 ## Training material

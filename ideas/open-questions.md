@@ -9,5 +9,5 @@
 | Q5 | Do any external customers consume our services? | If yes, legal reviews SLA wording before publishing | Department manager |
 | Q6 | Should SLAs use a calendar month or a rolling window? | SLO: 4-week rolling (workbook). SLA: calendar month (easier to report). | Architect |
 | Q7 | Shared platforms (e.g. OpenShift fleet) that many services depend on | The platform team publishes its SLO once; other services use it in their dependency check | Architect |
-| Q8 | Does the existing OpenShift SLA work (benchmarks + Grafana) feed in? | Yes. Lab benchmarks are the starting data for new platform services (Path A, Step 3). | Architect |
+| Q8 | Does the existing OpenShift SLA work (benchmarks + Grafana) feed in? | Yes. Lab benchmarks are the starting data for new platform services (Step 2). | Architect |
 | Q9 | Do we need service tiers (default targets per criticality)? | Not in v0.2: starter SLOs come from data. Revisit after the pilot if teams want defaults. | Architect |
