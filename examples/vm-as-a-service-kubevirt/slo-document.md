@@ -8,7 +8,7 @@
 | **Version** | 1.1 |
 | **Authors** | Platform architect · Virtualization team tech lead (service owner) |
 | **Reviewers** | Virtualization dev lead · On-call lead |
-| **Approver** | Section leader |
+| **Approver** | Department manager |
 | **Approval date** | 2027-02-01 |
 | **Revisit date** | 2027-03-01 (monthly during the first quarter) |
 
@@ -106,5 +106,5 @@ Response to budget exhaustion: [department default error budget policy](../../te
 
 | Version | Date | Change | Approved by |
 |---|---|---|---|
-| 1.0 | 2027-01-04 | First version | Section leader |
-| 1.1 | 2027-02-01 | Monthly review: image-registry outage used 40% of the S2 budget → image cache added. SLOs unchanged. | Section leader |
+| 1.0 | 2027-01-04 | First version | Department manager |
+| 1.1 | 2027-02-01 | Monthly review: image-registry outage used 40% of the S2 budget → image cache added. SLOs unchanged. | Department manager |

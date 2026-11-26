@@ -10,7 +10,7 @@
 |---|---|---|
 | 1 · Create the SLO document | ✅ Draft | Users = tenant teams. Requirements R1 Provision, R2 Modify, R3 Upgrade, R4 Decommission, plus Availability. 5 SLIs: S1 API uptime, S2 worker uptime, S3 provision speed, S4 scale-up speed, S5 upgrade success. Upgrade duration, decommission, API response time and live-migration transparency left out, with reasons. |
 | 2 · Build and measure | 🟡 Ad hoc | No production data yet. Thresholds for provisioning and scale-up to come from lab benchmarks, then from 4 weeks / 1 quarter of real data. |
-| 3 · Send for approval | ⬜ To do | SLO document + error budget policy ready for the reviewers and the section leader |
+| 3 · Send for approval | ⬜ To do | SLO document + error budget policy ready for the reviewers and the department manager |
 | 4 · Watch | ⬜ To do | Needs the measurement gaps closed (see the SLO document's caveats) and the canary cluster |
 | 5 · Review and improve | ⬜ To do | Monthly for the first quarter |
 | When ready · SLA | 📝 Draft only | Structure and non-numeric commitments drafted. Targets wait for the provisional quarter. |

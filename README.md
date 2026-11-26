@@ -20,7 +20,7 @@ flowchart LR
 ```
 
 **The process is filling in one document**, the SLO document. The authors (architect + service owner)
-fill it in, the dev lead and on-call lead review it, and the section leader approves it.
+fill it in, the dev lead and on-call lead review it, and the department manager approves it.
 
 | Step | Question it answers | Output |
 |---|---|---|

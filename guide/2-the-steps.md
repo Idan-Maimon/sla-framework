@@ -17,7 +17,7 @@ right (Steps 4–5).
 |---|---|---|
 | **Authors** | **Architect** + **service owner** (team lead or engineer) | Own the document and fill in every section, including which rows go in the SLI table |
 | **Reviewers** | **Dev lead** + **on-call lead** | Confirm the targets and the error budget policy before approval |
-| **Approver** | **Section leader** | Approves the document and the error budget policy; settles disagreements |
+| **Approver** | **Department manager** | Approves the document and the error budget policy; settles disagreements |
 | **On-call** | Whoever runs the service and is on call | Runs the dashboard and alerts |
 
 | Step | What | Owner |
@@ -134,7 +134,7 @@ rationale; the clarifications and caveats and the error budget policy are filled
 
 ## Step 3 — Send for approval
 
-**Owner:** approver (section leader)
+**Owner:** approver (department manager)
 
 **Why:** an SLO only works if the people who build and run the service accept it *and* accept
 what happens when it's missed. Without this step, the SLO is just another report.

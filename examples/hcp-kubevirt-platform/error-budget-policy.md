@@ -8,7 +8,7 @@
 |---|---|
 | **Authors** | Platform architect · `<platform service owner>` |
 | **Reviewers** | `<dev lead>` · `<on-call lead>` |
-| **Approver** | `<section leader>` |
+| **Approver** | `<department manager>` |
 | **Approval date** / **Revisit date** | — / with the SLO document |
 | **Applies to** | SLOs in the [SLO document](slo-document.md) |
 

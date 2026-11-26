@@ -10,7 +10,7 @@
 | **Version** | 1.0 |
 | **Authors** | `<architect>` · `<service owner>` |
 | **Reviewers** | `<dev lead>` · `<on-call lead>` |
-| **Approver** | `<section leader>` |
+| **Approver** | `<department manager>` |
 | **Approval date** | |
 | **Revisit date** | `<monthly for the first quarter, then quarterly>` |
 
@@ -96,4 +96,4 @@ How we respond when the budget is used up: see the [error budget policy](error-b
 
 | Version | Date | Change | Approved by |
 |---|---|---|---|
-| 1.0 | | First version | `<section leader>` |
+| 1.0 | | First version | `<department manager>` |

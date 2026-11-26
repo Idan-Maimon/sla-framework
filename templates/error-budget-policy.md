@@ -8,7 +8,7 @@
 |---|---|
 | **Authors** | |
 | **Reviewers** | |
-| **Approvers** | `<service owner>` · `<dev lead>` · `<ops/on-call lead>` |
+| **Approver** | `<department manager>` |
 | **Approval date** / **Next review** | |
 | **Applies to** | SLOs in `<link to SLO document>` |
 
