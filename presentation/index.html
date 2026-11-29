@@ -130,7 +130,7 @@
     .qg-text { flex: 1; text-align: left; font-size: 0.66em; }
     .qg-text .statement { font-size: 1.05em; color: var(--navy); margin: 0 0 0.6em; line-height: 1.35; }
     .qg-text ul { list-style: none; margin: 0; padding: 0; }
-    .qg-text li { margin: 0.45em 0; line-height: 1.3; display: grid; grid-template-columns: 6.4em 1fr; }
+    .qg-text li { margin: 0.45em 0; line-height: 1.3; display: grid; grid-template-columns: 7.2em 1fr; }
     .qg-text li b { color: var(--accent); }
     .qg-text li .eg { display: block; font-size: 0.85em; color: var(--muted); margin-top: 0.1em; }
     .qg-text li b.good { color: var(--good); } .qg-text li b.bad { color: var(--bad); }
@@ -159,30 +159,106 @@
 
     /* Four words scene, 9s: events appear, SLI needle settles inside the error budget */
     .fw-cover { transform-box: fill-box; transform-origin: right; }
-    .reveal section.present .fw-cover { animation: fwcover 9s ease-in-out infinite; }
-    @keyframes fwcover { 0%, 4% { transform: scaleX(1) } 40%, 94% { transform: scaleX(0) } 100% { transform: scaleX(1) } }
-    .reveal section.present .fw-needle { animation: fwneedle 9s ease-in-out infinite; }
-    @keyframes fwneedle { 0%, 8% { transform: translateX(78px); opacity: 0 } 12% { opacity: 1 } 45%, 94% { transform: none; opacity: 1 } 100% { transform: translateX(78px); opacity: 0 } }
+    .reveal section.present .fw-cover { animation: fwcover 9s ease-in-out 1 both; }
+    @keyframes fwcover { 0%, 4% { transform: scaleX(1) } 40%, 100% { transform: scaleX(0) } }
+    .reveal section.present .fw-needle { animation: fwneedle 9s ease-in-out 1 both; }
+    @keyframes fwneedle { 0%, 8% { transform: translateX(78px); opacity: 0 } 12% { opacity: 1 } 45%, 100% { transform: none; opacity: 1 } }
     .fw-used { transform-box: fill-box; transform-origin: right; }
-    .reveal section.present .fw-used { animation: fwused 9s ease-in-out infinite; }
-    @keyframes fwused { 0%, 8% { transform: scaleX(0) } 45%, 94% { transform: scaleX(1) } 100% { transform: scaleX(0) } }
+    .reveal section.present .fw-used { animation: fwused 9s ease-in-out 1 both; }
+    @keyframes fwused { 0%, 8% { transform: scaleX(0) } 45%, 100% { transform: scaleX(1) } }
     .fw-cap { opacity: 0; }
-    .reveal section.present .fw-cap { animation: fwcap 9s infinite; }
-    @keyframes fwcap { 0%, 48% { opacity: 0 } 53%, 92% { opacity: 1 } 97%, 100% { opacity: 0 } }
+    .reveal section.present .fw-cap { animation: fwcap 9s 1 both; }
+    @keyframes fwcap { 0%, 48% { opacity: 0 } 53%, 100% { opacity: 1 } }
 
     /* Error budget scene, 10s: budget burns down incident by incident */
     .eb-line { stroke-dasharray: 621; stroke-dashoffset: 621; }
-    .reveal section.present .eb-line { animation: ebline 10s linear infinite; }
-    @keyframes ebline { 0%, 4% { stroke-dashoffset: 621 } 60%, 94% { stroke-dashoffset: 0 } 100% { stroke-dashoffset: 621; opacity: 0 } }
+    .reveal section.present .eb-line { animation: ebline 10s linear 1 both; }
+    @keyframes ebline { 0%, 4% { stroke-dashoffset: 621 } 60%, 100% { stroke-dashoffset: 0 } }
     .eb-i1, .eb-i2, .eb-i3, .eb-ok { opacity: 0; }
-    .reveal section.present .eb-i1 { animation: ebi1 10s infinite; }
-    .reveal section.present .eb-i2 { animation: ebi2 10s infinite; }
-    .reveal section.present .eb-i3 { animation: ebi3 10s infinite; }
-    .reveal section.present .eb-ok { animation: ebok 10s infinite; }
-    @keyframes ebi1 { 0%, 11% { opacity: 0 } 14%, 94% { opacity: 1 } 98%, 100% { opacity: 0 } }
-    @keyframes ebi2 { 0%, 27% { opacity: 0 } 30%, 94% { opacity: 1 } 98%, 100% { opacity: 0 } }
-    @keyframes ebi3 { 0%, 44% { opacity: 0 } 47%, 94% { opacity: 1 } 98%, 100% { opacity: 0 } }
-    @keyframes ebok { 0%, 60% { opacity: 0 } 65%, 94% { opacity: 1 } 98%, 100% { opacity: 0 } }
+    .reveal section.present .eb-i1 { animation: ebi1 10s 1 both; }
+    .reveal section.present .eb-i2 { animation: ebi2 10s 1 both; }
+    .reveal section.present .eb-i3 { animation: ebi3 10s 1 both; }
+    .reveal section.present .eb-ok { animation: ebok 10s 1 both; }
+    @keyframes ebi1 { 0%, 11% { opacity: 0 } 14%, 100% { opacity: 1 } }
+    @keyframes ebi2 { 0%, 27% { opacity: 0 } 30%, 100% { opacity: 1 } }
+    @keyframes ebi3 { 0%, 44% { opacity: 0 } 47%, 100% { opacity: 1 } }
+    @keyframes ebok { 0%, 60% { opacity: 0 } 65%, 100% { opacity: 1 } }
+
+
+    .qg-text li b.warn { color: #b8741a; }
+    .card.navy { border-top-color: var(--navy); } .card.navy h3 { color: var(--navy); }
+
+    /* sequenced fade-ins, 10s loop: .s1 … .s8 appear in order, all fade at the end */
+    .s1, .s2, .s3, .s4, .s5, .s6, .s7, .s8 { opacity: 0; }
+    .reveal section.present .s1 { animation: s1 10s 1 both; } .reveal section.present .s2 { animation: s2 10s 1 both; }
+    .reveal section.present .s3 { animation: s3 10s 1 both; } .reveal section.present .s4 { animation: s4 10s 1 both; }
+    .reveal section.present .s5 { animation: s5 10s 1 both; } .reveal section.present .s6 { animation: s6 10s 1 both; }
+    .reveal section.present .s7 { animation: s7 10s 1 both; } .reveal section.present .s8 { animation: s8 10s 1 both; }
+    @keyframes s1 { 0%, 4% { opacity: 0 } 8%, 100% { opacity: 1 } }
+    @keyframes s2 { 0%, 12% { opacity: 0 } 16%, 100% { opacity: 1 } }
+    @keyframes s3 { 0%, 20% { opacity: 0 } 24%, 100% { opacity: 1 } }
+    @keyframes s4 { 0%, 28% { opacity: 0 } 32%, 100% { opacity: 1 } }
+    @keyframes s5 { 0%, 38% { opacity: 0 } 42%, 100% { opacity: 1 } }
+    @keyframes s6 { 0%, 48% { opacity: 0 } 52%, 100% { opacity: 1 } }
+    @keyframes s7 { 0%, 58% { opacity: 0 } 62%, 100% { opacity: 1 } }
+    @keyframes s8 { 0%, 68% { opacity: 0 } 72%, 100% { opacity: 1 } }
+
+    /* manager's view: bars grow, 10s */
+    .mv-bar { transform-box: fill-box; transform-origin: left; transform: scaleX(0); }
+    .reveal section.present .mv-bar { animation: mvbar 10s ease-out 1 both; }
+    .reveal section.present .mv-bar.r2 { animation-delay: .4s } .reveal section.present .mv-bar.r3 { animation-delay: .8s }
+    .reveal section.present .mv-bar.r4 { animation-delay: 1.2s }
+    @keyframes mvbar { 0%, 3% { transform: scaleX(0) } 22%, 100% { transform: scaleX(1) } }
+
+    /* shared responsibility: site A goes down, traffic continues on site B, 10s */
+    .reveal section.present .sr-dot { animation: srdot 1.6s linear infinite; }
+    .reveal section.present .sr-dot.dl { animation-delay: .8s; }
+    .reveal section.present .sr-a .sr-dot { --dx: 134px; --dy: -58px; }
+    .reveal section.present .sr-b .sr-dot { --dx: 134px; --dy: 82px; }
+    @keyframes srdot { 0% { transform: translate(0, 0); opacity: 0 } 15% { opacity: 1 } 85% { opacity: 1 } 100% { transform: translate(var(--dx), var(--dy)); opacity: 0 } }
+    .reveal section.present .sr-a { animation: sra 10s 1 both; }
+    @keyframes sra { 0%, 28% { opacity: 1 } 31%, 100% { opacity: 0 } }
+    .reveal section.present .sr-siteA { animation: srsite 10s 1 both; }
+    @keyframes srsite { 0%, 28% { fill: var(--accent-soft); stroke: var(--accent) } 31%, 100% { fill: var(--bad-soft); stroke: var(--bad) } }
+    .sr-down, .sr-sev, .sr-ok { opacity: 0; }
+    .reveal section.present .sr-down { animation: srdown 10s 1 both; }
+    .reveal section.present .sr-sev { animation: srsev 10s 1 both; }
+    .reveal section.present .sr-ok { animation: srok 10s 1 both; }
+    @keyframes srdown { 0%, 29% { opacity: 0 } 32%, 100% { opacity: 1 } }
+    @keyframes srsev { 0%, 36% { opacity: 0 } 40%, 100% { opacity: 1 } }
+    @keyframes srok { 0%, 44% { opacity: 0 } 48%, 100% { opacity: 1 } }
+    .sr-meter { transform-box: fill-box; transform-origin: left; transform: scaleX(0); }
+    .reveal section.present .sr-meter { animation: srmeter 10s linear 1 both; }
+    @keyframes srmeter { 0%, 30% { transform: scaleX(0) } 78%, 100% { transform: scaleX(1) } }
+
+
+    .card .lead { font-size: 1.05em; color: var(--navy); font-weight: 600; }
+
+
+    /* conversation slide */
+    .talk { width: 1100px; height: 530px; display: block; margin: 0 auto; }
+    .talk text { font-family: "Source Sans Pro", Helvetica, sans-serif; }
+    .talk .say { font-size: 26px; font-weight: 600; fill: #12324f; }
+    .talk .who { font-size: 20px; font-weight: 700; fill: #5f6b7a; }
+    .talk .hot { fill: #c62828; font-weight: 700; }
+    .talk .cool { fill: #1f5fae; font-weight: 700; }
+    .talk .ex { display: none; }
+    .talk .ex.active { display: inline; }
+    .talk .b1, .talk .b2, .talk .b3 { opacity: 0; transform-box: fill-box; }
+    .talk .b1 { transform-origin: 10% 100%; } .talk .b2 { transform-origin: 90% 100%; } .talk .b3 { transform-origin: center; }
+    .reveal section.present .talk .ex.active .b1 { animation: pop 0.5s ease 0.3s both; }
+    .reveal section.present .talk .ex.active .b2 { animation: pop 0.5s ease 1.8s both; }
+    .reveal section.present .talk .ex.active .b3 { animation: pop 0.5s ease 3.0s both; }
+    .reveal section.present .talk .ex.active.rev .b2 { animation-delay: 0.3s; }
+    .reveal section.present .talk .ex.active.rev .b1 { animation-delay: 1.8s; }
+    .reveal section.present .talk.talking:has(.ex.active.rev) .eng { animation-delay: 0.3s; }
+    .reveal section.present .talk.talking:has(.ex.active.rev) .cust { animation-delay: 1.8s; }
+    .talk .dot { fill: #dfe5ee; transition: fill .3s; } .talk .dot.on { fill: #1f5fae; }
+    .talk .cust, .talk .eng { transform-box: fill-box; transform-origin: bottom; }
+    .reveal section.present .talk.talking .cust { animation: bob 0.3s ease-in-out 0.3s 2 alternate; }
+    .reveal section.present .talk.talking .eng { animation: bob 0.3s ease-in-out 1.8s 2 alternate; }
+    @keyframes bob { from { transform: none } to { transform: translateY(-8px) } }
+    .talk-driver { display: none; }
 
     /* respect reduced motion: show the end state, no movement */
     @media (prefers-reduced-motion: reduce) {
@@ -190,6 +266,10 @@
       .fw-cover { transform: scaleX(0); }
       .eb-line { stroke-dashoffset: 0; }
       .fw-cap, .eb-i1, .eb-i2, .eb-i3, .eb-ok { opacity: 1; }
+      .s1, .s2, .s3, .s4, .s5, .s6, .s7, .s8, .sr-sev, .sr-ok { opacity: 1; }
+      .mv-bar, .sr-meter { transform: none; }
+      .talk .b1, .talk .b2, .talk .b3 { opacity: 1; }
+      .sr-down { opacity: 1; } .sr-a { opacity: 0; } .sr-siteA { fill: var(--bad-soft); stroke: var(--bad); }
     }
   </style>
 </head>
@@ -208,16 +288,126 @@
     </aside>
   </section>
 
-  <!-- 2. Why -->
+  <!-- 2. The conversations -->
+  <section id="talk-slide">
+    <svg class="talk" viewBox="0 0 1100 530" role="img" aria-label="Four real situations a customer raises with a Kubernetes engineer, and the answers we give today">
+      <!-- customer (cartoon) -->
+      <g class="cust">
+        <path d="M70 500 v-62 q0 -58 60 -58 q60 0 60 58 v62 z" fill="#00838f"/>
+        <path d="M112 382 l18 24 l18 -24 z" fill="#fff"/>
+        <rect x="120" y="350" width="20" height="26" fill="#f2c094"/>
+        <path d="M186 414 q34 -22 40 -70" stroke="#00838f" stroke-width="24" fill="none" stroke-linecap="round"/>
+        <circle cx="227" cy="336" r="14" fill="#f2c094"/>
+        <path d="M218 326 v-12 M227 322 v-14 M236 326 v-12" stroke="#f2c094" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="82" cy="310" r="10" fill="#f2c094"/><circle cx="178" cy="310" r="10" fill="#f2c094"/>
+        <circle cx="130" cy="306" r="48" fill="#f6cba3"/>
+        <path d="M82 302 q-4 -64 50 -64 q52 0 48 62 q-6 -22 -24 -30 q-20 12 -54 6 q-16 8 -20 26 z" fill="#6b3f22"/>
+        <path d="M100 290 l22 7 M160 290 l-22 7" stroke="#3b2414" stroke-width="5" stroke-linecap="round"/>
+        <ellipse cx="113" cy="308" rx="9" ry="10" fill="#fff"/><ellipse cx="147" cy="308" rx="9" ry="10" fill="#fff"/>
+        <circle cx="115" cy="310" r="4.5" fill="#12324f"/><circle cx="145" cy="310" r="4.5" fill="#12324f"/>
+        <circle cx="100" cy="326" r="7" fill="#e88a7a" opacity=".45"/><circle cx="160" cy="326" r="7" fill="#e88a7a" opacity=".45"/>
+        <ellipse cx="130" cy="336" rx="11" ry="8" fill="#7a2e2e"/><ellipse cx="130" cy="339" rx="6" ry="3" fill="#e57373"/>
+      </g>
+      <text x="130" y="522" text-anchor="middle" class="who">Customer</text>
+      <!-- engineer (cartoon) -->
+      <g class="eng">
+        <ellipse cx="970" cy="356" rx="58" ry="22" fill="#174a88"/>
+        <path d="M910 500 v-62 q0 -58 60 -58 q60 0 60 58 v62 z" fill="#1f5fae"/>
+        <path d="M956 384 l-4 40 M984 384 l4 40" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+        <g transform="translate(970 452)" stroke="#fff" stroke-width="3" fill="none"><circle r="13"/><circle r="4" fill="#fff"/>
+          <path d="M0 -19 v38 M-19 0 h38 M-13 -13 l26 26 M13 -13 l-26 26"/></g>
+        <rect x="960" y="350" width="20" height="26" fill="#d9a77c"/>
+        <circle cx="922" cy="310" r="10" fill="#d9a77c"/><circle cx="1018" cy="310" r="10" fill="#d9a77c"/>
+        <circle cx="970" cy="306" r="48" fill="#e7b88f"/>
+        <path d="M922 300 q-2 -62 48 -62 q50 0 48 62 l-8 -22 l-10 12 l-8 -20 l-12 14 l-10 -18 l-12 16 l-10 -18 l-10 18 z" fill="#2b2b2b"/>
+        <path d="M918 300 q0 -74 52 -74 q52 0 52 74" stroke="#333" stroke-width="6" fill="none"/>
+        <rect x="908" y="294" width="16" height="30" rx="7" fill="#333"/><rect x="1016" y="294" width="16" height="30" rx="7" fill="#333"/>
+        <path d="M1024 322 q-4 30 -34 26" stroke="#333" stroke-width="4" fill="none"/><circle cx="988" cy="348" r="5" fill="#333"/>
+        <circle cx="953" cy="308" r="14" fill="#fff" stroke="#12324f" stroke-width="3.5"/><circle cx="987" cy="308" r="14" fill="#fff" stroke="#12324f" stroke-width="3.5"/>
+        <path d="M967 308 h6" stroke="#12324f" stroke-width="3.5"/>
+        <circle cx="955" cy="309" r="4.5" fill="#12324f"/><circle cx="985" cy="309" r="4.5" fill="#12324f"/>
+        <path d="M942 284 q10 -8 20 -4 M978 280 q10 -4 20 4" stroke="#2b2b2b" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M955 334 q7 -5 15 0 q8 5 15 0" stroke="#6b3a1f" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M1006 286 q4 8 0 14 q-5 -6 0 -14 z" fill="#8ec5ff"/>
+        <path d="M868 440 l12 -50 h82 l-12 50 z" fill="#12324f"/>
+        <rect x="856" y="438" width="100" height="10" rx="5" fill="#0b2238"/>
+        <text x="915" y="422" text-anchor="middle" style="font-size:15px;font-weight:700;fill:#fff">k8s</text>
+      </g>
+      <text x="970" y="522" text-anchor="middle" class="who">Kubernetes engineer</text>
+
+      <g class="ex" data-i="0">
+        <g class="b1"><path d="M210 40 h560 a24 24 0 0 1 24 24 v86 a24 24 0 0 1 -24 24 h-480 l-90 70 l20 -70 h-10 a24 24 0 0 1 -24 -24 v-86 a24 24 0 0 1 24 -24 z" fill="#fff" stroke="#00838f" stroke-width="3"/>
+          <text x="236" y="98" class="say">A single cluster was down for <tspan class="hot">20 minutes</tspan>!</text><text x="236" y="138" class="say">For important services, that's a <tspan class="hot">Sev-1</tspan>!</text></g>
+        <g class="b2"><path d="M314 206 h546 a24 24 0 0 1 24 24 v80 a24 24 0 0 1 -24 24 h-10 l20 46 l-80 -46 h-476 a24 24 0 0 1 -24 -24 v-80 a24 24 0 0 1 24 -24 z" fill="#e8f0fb" stroke="#1f5fae" stroke-width="3"/>
+          <text x="330" y="262" class="say">You're supposed to have DR,</text><text x="330" y="302" class="say">or run a two-leg application.</text></g>
+      </g>
+      <g class="ex" data-i="1">
+        <g class="b1"><path d="M210 40 h560 a24 24 0 0 1 24 24 v86 a24 24 0 0 1 -24 24 h-480 l-90 70 l20 -70 h-10 a24 24 0 0 1 -24 -24 v-86 a24 24 0 0 1 24 -24 z" fill="#fff" stroke="#00838f" stroke-width="3"/>
+          <text x="236" y="118" class="say">Pod startup is <tspan class="hot">too slow</tspan>.</text></g>
+        <g class="b2"><path d="M314 206 h546 a24 24 0 0 1 24 24 v80 a24 24 0 0 1 -24 24 h-10 l20 46 l-80 -46 h-476 a24 24 0 0 1 -24 -24 v-80 a24 24 0 0 1 24 -24 z" fill="#e8f0fb" stroke="#1f5fae" stroke-width="3"/>
+          <text x="330" y="282" class="say">We'll check it out.</text></g>
+      </g>
+      <g class="ex rev" data-i="2">
+        <g class="b1"><path d="M210 40 h560 a24 24 0 0 1 24 24 v86 a24 24 0 0 1 -24 24 h-480 l-90 70 l20 -70 h-10 a24 24 0 0 1 -24 -24 v-86 a24 24 0 0 1 24 -24 z" fill="#fff" stroke="#00838f" stroke-width="3"/>
+          <text x="236" y="118" class="say">You can't. It will <tspan class="hot">impact uptime</tspan>.</text></g>
+        <g class="b2"><path d="M314 206 h546 a24 24 0 0 1 24 24 v80 a24 24 0 0 1 -24 24 h-10 l20 46 l-80 -46 h-476 a24 24 0 0 1 -24 -24 v-80 a24 24 0 0 1 24 -24 z" fill="#e8f0fb" stroke="#1f5fae" stroke-width="3"/>
+          <text x="330" y="282" class="say">We want to do <tspan class="cool">rolling restarts</tspan> of all nodes.</text></g>
+      </g>
+      <g class="ex" data-i="3">
+        <g class="b1"><path d="M210 40 h560 a24 24 0 0 1 24 24 v86 a24 24 0 0 1 -24 24 h-480 l-90 70 l20 -70 h-10 a24 24 0 0 1 -24 -24 v-86 a24 24 0 0 1 24 -24 z" fill="#fff" stroke="#00838f" stroke-width="3"/>
+          <text x="236" y="98" class="say">Pods are <tspan class="hot">stuck in Terminating</tspan>.</text><text x="236" y="138" class="say">This needs to be fixed.</text></g>
+        <g class="b2"><path d="M314 206 h546 a24 24 0 0 1 24 24 v80 a24 24 0 0 1 -24 24 h-10 l20 46 l-80 -46 h-476 a24 24 0 0 1 -24 -24 v-80 a24 24 0 0 1 24 -24 z" fill="#e8f0fb" stroke="#1f5fae" stroke-width="3"/>
+          <text x="330" y="262" class="say">This is known Kubernetes behaviour.</text><text x="330" y="302" class="say">We'll work on it in the future.</text></g>
+      </g>
+      <g class="dots"><circle class="dot" data-i="0" cx="514" cy="490" r="6"/><circle class="dot" data-i="1" cx="538" cy="490" r="6"/><circle class="dot" data-i="2" cx="562" cy="490" r="6"/><circle class="dot" data-i="3" cx="586" cy="490" r="6"/></g>
+    </svg>
+    <span class="fragment talk-driver"></span><span class="fragment talk-driver"></span><span class="fragment talk-driver"></span>
+    <aside class="notes">
+      Press → for the next situation. These are real conversations and the answers we give today. Each answer is
+      an opinion: there is no agreed number for uptime, startup time or disruption, no shared rule for severity,
+      and no commitment of when a known problem gets fixed. The rest of the deck shows how the framework gives
+      both sides an answer agreed in advance.
+    </aside>
+  </section>
+
+  <!-- 3. Our SLA: a commitment of effort -->
   <section>
-    <h2>Why this framework</h2>
+    <h2>Our SLA: a commitment of effort</h2>
+    <p class="statement" style="font-size:0.8em;color:var(--navy);margin-bottom:0.8em">Our SLA tells the organisation <b>how much effort we invest in reliability, and when</b>.</p>
     <div class="cards">
-      <div class="card"><h3>Alignment</h3><p>Aligns how services and products are delivered across teams.</p></div>
-      <div class="card"><h3>Data-driven decisions</h3><p>Gives a shared, measurable basis for balancing reliability and new features.</p></div>
-      <div class="card"><h3>Ready to scale</h3><p>One repeatable method as services and the dependencies between teams grow.</p></div>
+      <div class="card"><h3>How much</h3>
+        <p class="lead">The SLO and its error budget</p>
+        <p>The reliability we commit to deliver, per service, measured from the user's side.</p></div>
+      <div class="card"><h3>When</h3>
+        <p class="lead">The decision tree</p>
+        <p>Yellow: reliability work moves up. Red: changes freeze and the team works on reliability until the service recovers.</p></div>
+      <div class="card navy"><h3>If we miss it</h3>
+        <p class="lead">Explanation, plan, escalation</p>
+        <p>A written explanation and fix plan within 5 business days. Two missed months go to the department manager.</p></div>
+    </div>
+    <p class="small" style="margin-top:0.8em">Commercial SLAs pay credits. Ours commits engineering time to reliability.</p>
+    <aside class="notes">
+      An internal SLA is about effort: how much reliability we commit to, and when that work takes priority over
+      features. The currency is engineering time and priority, backed by the error budget policy the department
+      manager approved.
+    </aside>
+  </section>
+
+  <!-- 2. Why it matters to us -->
+  <section>
+    <h2>Why it matters to us</h2>
+    <div class="cards">
+      <div class="card navy"><h3>Decide where the work goes</h3>
+        <p>The error budget shows every manager, per service, whether the team ships features or fixes reliability. Data, not opinion.</p></div>
+      <div class="card"><h3>Shared responsibility</h3>
+        <p>We build every cluster across three zones, with self-healing worker nodes and a self-service API. Applications that need close to 100% run active-active across sites.</p>
+        <p class="small">Downtime within the SLA is Sev-2. Breaking the SLA is Sev-1.</p></div>
+      <div class="card"><h3>Targets based on facts</h3>
+        <p>Every SLO and SLA comes from what users need, what our dependencies provide, and what we measure.</p></div>
     </div>
     <aside class="notes">
-      Framed as what the framework enables, not as a statement about how teams work today.
+      Mainly: the error budget is a tool for managers to decide where the work is focused.
+      Second: the SLA defines a shared responsibility and sets the severity of an incident.
+      Third: targets are reasoned from requirements, dependencies and data.
     </aside>
   </section>
 
@@ -262,8 +452,8 @@
           </g>
 
           <g class="fw-cap">
-            <rect x="150" y="290" width="300" height="34" rx="12" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
-            <text x="300" y="312" text-anchor="middle" style="font-size:15px;font-weight:700;fill:#2e7d32">SLO met ✓ · 60% of the budget used</text>
+            <rect x="120" y="290" width="360" height="34" rx="12" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+            <text x="300" y="312" text-anchor="middle" style="font-size:15px;font-weight:700;fill:#2e7d32">SLO met ✓ · 60% of the budget used → 🟡 yellow</text>
           </g>
         </svg>
       </div>
@@ -272,7 +462,7 @@
           <li><b>SLI</b><span>what we measure: <em>good events ÷ total events</em><span class="eg">"VM creates that were running within 5 min ÷ all VM creates"</span></span></li>
           <li><b>SLO</b><span>the internal target<span class="eg">"99% over a rolling 4 weeks"</span></span></li>
           <li><b>Error budget</b><span>the failure we're allowed = 100% − SLO<span class="eg">"1% of creates may fail or be slow"</span></span></li>
-          <li><b>SLA</b><span>the promise to consumers, looser than the SLO<span class="eg">"97% per month, P1 response 15 min"</span></span></li>
+          <li><b>SLA</b><span>the promise to consumers, looser than the SLO<span class="eg">"97% per month, Sev-1 response 15 min"</span></span></li>
         </ul>
       </div>
     </div>
@@ -330,6 +520,162 @@
     </aside>
   </section>
 
+  <!-- 5. The manager's view -->
+  <section>
+    <h2>The manager's view: where the work goes</h2>
+    <div class="qg-body">
+      <div class="scene">
+        <svg viewBox="0 0 600 340" role="img" aria-label="Four services with their error budget used: two green, one yellow, one red, each with the action the team takes">
+          <text class="lbl" x="20" y="30">Error budget used · last 4 weeks</text>
+          <text class="sub" x="150" y="58">0%</text>
+          <text class="sub" x="280" y="58" text-anchor="middle" style="fill:#b8741a;font-weight:600">50%</text>
+          <text class="sub" x="410" y="58" text-anchor="end" style="fill:#c62828;font-weight:600">100%</text>
+          <g>
+            <text class="lbl" x="20" y="96">VM service</text>
+            <rect x="150" y="78" width="260" height="26" rx="8" fill="#e6e9ee"/>
+            <rect class="mv-bar" x="150" y="78" width="65" height="26" rx="8" fill="#2e7d32"/>
+            <text class="sub" x="420" y="96" style="fill:#2e7d32;font-weight:600">🟢 ship features</text>
+
+            <text class="lbl" x="20" y="156">Cluster service</text>
+            <rect x="150" y="138" width="260" height="26" rx="8" fill="#e6e9ee"/>
+            <rect class="mv-bar r2" x="150" y="138" width="169" height="26" rx="8" fill="#f2a33a"/>
+            <text class="sub" x="420" y="156" style="fill:#b8741a;font-weight:600">🟡 reliability first</text>
+
+            <text class="lbl" x="20" y="216">Storage service</text>
+            <rect x="150" y="198" width="260" height="26" rx="8" fill="#e6e9ee"/>
+            <rect class="mv-bar r3" x="150" y="198" width="260" height="26" rx="8" fill="#c62828"/>
+            <text class="sub" x="420" y="216" style="fill:#c62828;font-weight:600">🔴 freeze · fix reliability</text>
+
+            <text class="lbl" x="20" y="276">Registry</text>
+            <rect x="150" y="258" width="260" height="26" rx="8" fill="#e6e9ee"/>
+            <rect class="mv-bar r4" x="150" y="258" width="26" height="26" rx="8" fill="#2e7d32"/>
+            <text class="sub" x="420" y="276" style="fill:#2e7d32;font-weight:600">🟢 ship features</text>
+          </g>
+          <line x1="280" y1="66" x2="280" y2="292" stroke="#f2a33a" stroke-width="2" stroke-dasharray="5 4"/>
+          <line x1="410" y1="66" x2="410" y2="292" stroke="#c62828" stroke-width="2" stroke-dasharray="5 4"/>
+          <text class="sub" x="300" y="322" text-anchor="middle">Department view: every service on one page · illustrative</text>
+        </svg>
+      </div>
+      <div class="qg-text">
+        <p class="statement">Each month, the error budget shows where each team's work should go.</p>
+        <ul>
+          <li><b class="good">🟢 Green</b><span>Less than 50% used. Features, upgrades, experiments.</span></li>
+          <li><b class="warn">🟡 Yellow</b><span>50% to 100% used. Risky changes need an extra OK; reliability work moves up.</span></li>
+          <li><b class="bad">🔴 Red</b><span>Used up. Freeze changes and fix reliability.</span></li>
+        </ul>
+        <p class="maps">Plan the quarter from what used the budget · the same problem using more than 20% in a quarter becomes top priority</p>
+      </div>
+    </div>
+    <aside class="notes">
+      This is the managers' tool. One page with every service. Green teams move fast, yellow teams put
+      reliability first, red teams freeze and fix. A service that is red month after month needs investment;
+      one that never uses its budget can move faster, or its SLO is too loose.
+    </aside>
+  </section>
+
+  <!-- 6. Shared responsibility -->
+  <section>
+    <h2>SLA: a shared responsibility</h2>
+    <div class="qg-body">
+      <div class="scene">
+        <svg viewBox="0 0 600 340" role="img" aria-label="An application runs active-active on clusters in two sites; when the cluster in site A goes down, traffic continues on site B; the incident is Sev-2 because it stays within the SLA">
+          <line x1="86" y1="150" x2="220" y2="92" stroke="#c7d1de" stroke-width="2"/>
+          <line x1="86" y1="150" x2="220" y2="232" stroke="#c7d1de" stroke-width="2"/>
+          <circle cx="60" cy="150" r="27" fill="#12324f"/><text class="wht" x="60" y="155" text-anchor="middle">Users</text>
+          <g class="sr-a"><circle class="sr-dot" cx="86" cy="150" r="6" fill="#1f5fae"/><circle class="sr-dot dl" cx="86" cy="150" r="6" fill="#1f5fae"/></g>
+          <g class="sr-b"><circle class="sr-dot" cx="86" cy="150" r="6" fill="#1f5fae"/><circle class="sr-dot dl" cx="86" cy="150" r="6" fill="#1f5fae"/></g>
+
+          <rect class="sr-siteA" x="220" y="40" width="190" height="104" rx="12" fill="#e8f0fb" stroke="#1f5fae" stroke-width="2"/>
+          <text class="lbl" x="235" y="66">Site A</text><text class="sub" x="235" y="84">OpenShift cluster</text>
+          <rect x="235" y="98" width="70" height="30" rx="8" fill="#1f5fae"/><text class="wht" x="270" y="118" text-anchor="middle">App</text>
+          <rect x="220" y="180" width="190" height="104" rx="12" fill="#e8f0fb" stroke="#1f5fae" stroke-width="2"/>
+          <text class="lbl" x="235" y="206">Site B</text><text class="sub" x="235" y="224">OpenShift cluster</text>
+          <rect x="235" y="238" width="70" height="30" rx="8" fill="#1f5fae"/><text class="wht" x="270" y="258" text-anchor="middle">App</text>
+          <text class="sub" x="315" y="258">active-active</text>
+
+          <g class="sr-down"><rect x="318" y="100" width="84" height="24" rx="12" fill="#c62828"/><text class="wht" x="360" y="117" text-anchor="middle">down</text></g>
+          <g class="sr-sev"><rect x="425" y="70" width="160" height="44" rx="12" fill="#fdeadf" stroke="#e5712f" stroke-width="2"/>
+            <text x="505" y="89" text-anchor="middle" style="font-size:15px;font-weight:700;fill:#9a4a1c">Sev-2</text>
+            <text class="sub" x="505" y="106" text-anchor="middle">within the SLA</text></g>
+          <g class="sr-ok"><rect x="425" y="210" width="160" height="44" rx="12" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+            <text x="505" y="229" text-anchor="middle" style="font-size:15px;font-weight:700;fill:#2e7d32">App keeps running ✓</text>
+            <text class="sub" x="505" y="246" text-anchor="middle">on site B</text></g>
+
+          <text class="sub" x="20" y="306">SLA allowance this month (3 h 36 min at 99.5%)</text>
+          <rect x="300" y="295" width="280" height="16" rx="8" fill="#e6e9ee"/>
+          <rect class="sr-meter" x="300" y="295" width="56" height="16" rx="8" fill="#e5712f"/>
+          <text class="sub" x="300" y="330">Used up → the incident that does it is Sev-1</text>
+        </svg>
+      </div>
+      <div class="qg-text">
+        <p class="statement">The SLA is a shared-responsibility agreement. Downtime inside it is expected, and each side plans for it.</p>
+        <ul>
+          <li><b>Platform</b><span>Builds every cluster across three zones, with self-healing worker nodes and a self-service API</span></li>
+          <li><b>App team</b><span>Designs the application for the uptime it needs: close to 100% means active-active across sites</span></li>
+          <li><b class="warn">Sev-2</b><span>Down or degraded, within the SLA</span></li>
+          <li><b class="bad">Sev-1</b><span>The incident breaks the SLA: the month's allowance is used up</span></li>
+        </ul>
+        <p class="maps">Example: cluster uptime SLA 99.5% = 3 h 36 min a month · illustrative</p>
+      </div>
+    </div>
+    <aside class="notes">
+      Watch site A go down: the application keeps running on site B because it runs active-active.
+      The cluster outage stays inside the month's SLA allowance, so it is a Sev-2: serious, handled by on-call.
+      It becomes Sev-1 only when the incident uses up the month's allowance. Our job is cluster uptime,
+      as good as we can make it; the application team's job is an architecture that matches the uptime they need.
+    </aside>
+  </section>
+
+  <!-- 7. How we choose the target -->
+  <section>
+    <h2>How we choose the SLO and SLA</h2>
+    <div class="qg-body">
+      <div class="scene">
+        <svg viewBox="0 0 600 340" role="img" aria-label="Dependencies multiply to a ceiling of 99.75%; users need 99%; measured 99.71%; the SLO 99.5% sits between the need and the ceiling, and the SLA 99% is looser">
+          <text class="lbl" x="20" y="30">Dependencies the service can't work without</text>
+          <g class="s1"><rect x="20" y="44" width="122" height="30" rx="8" fill="#e8f0fb" stroke="#1f5fae" stroke-width="2"/><text class="lbl" x="81" y="64" text-anchor="middle" style="font-size:13px">OpenShift 99.9%</text></g>
+          <g class="s2"><text class="lbl" x="152" y="65" text-anchor="middle">×</text><rect x="162" y="44" width="112" height="30" rx="8" fill="#e8f0fb" stroke="#1f5fae" stroke-width="2"/><text class="lbl" x="218" y="64" text-anchor="middle" style="font-size:13px">Storage 99.9%</text></g>
+          <g class="s3"><text class="lbl" x="284" y="65" text-anchor="middle">×</text><rect x="294" y="44" width="124" height="30" rx="8" fill="#e8f0fb" stroke="#1f5fae" stroke-width="2"/><text class="lbl" x="356" y="64" text-anchor="middle" style="font-size:13px">Network 99.95%</text></g>
+          <g class="s4"><text class="lbl" x="428" y="65" text-anchor="middle">=</text><rect x="438" y="44" width="142" height="30" rx="8" fill="#12324f"/><text class="wht" x="509" y="64" text-anchor="middle">ceiling ≈ 99.75%</text></g>
+
+          <!-- scale 98.5% .. 100%: x = 40 + (v-98.5)*346.7 -->
+          <rect class="s6" x="213" y="170" width="246" height="30" fill="#c9dcf5"/>
+          <rect x="40" y="170" width="520" height="30" fill="none" stroke="#c7d1de" stroke-width="2"/>
+          <text class="sub s6" x="336" y="190" text-anchor="middle" style="fill:#12324f;font-weight:600">SLO goes here</text>
+          <text class="sub" x="40" y="222" text-anchor="middle">98.5%</text>
+          <text class="sub" x="560" y="222" text-anchor="middle">100%</text>
+
+          <g class="s4"><line x1="473" y1="132" x2="473" y2="200" stroke="#12324f" stroke-width="3" stroke-dasharray="5 4"/>
+            <text class="lbl" x="473" y="124" text-anchor="middle">ceiling 99.75%</text></g>
+          <g class="s5"><line x1="213" y1="132" x2="213" y2="200" stroke="#00838f" stroke-width="3"/>
+            <text class="lbl" x="213" y="124" text-anchor="middle" style="fill:#00838f">users need 99%</text></g>
+          <g class="s5"><line x1="459" y1="170" x2="459" y2="210" stroke="#5f6b7a" stroke-width="2"/>
+            <text class="sub" x="470" y="240" text-anchor="middle">measured 99.71%</text></g>
+
+          <g class="s7"><rect x="337" y="254" width="100" height="30" rx="15" fill="#1f5fae"/><text class="wht" x="387" y="274" text-anchor="middle">SLO 99.5%</text>
+            <line x1="387" y1="200" x2="387" y2="254" stroke="#1f5fae" stroke-width="3"/></g>
+          <g class="s8"><line x1="213" y1="200" x2="213" y2="254" stroke="#12324f" stroke-width="3"/><rect x="168" y="254" width="90" height="30" rx="15" fill="#12324f"/><text class="wht" x="213" y="274" text-anchor="middle">SLA 99%</text></g>
+          <text class="sub s8" x="300" y="320" text-anchor="middle">users need ≤ SLO ≤ the lower of measured and ceiling · illustrative</text>
+        </svg>
+      </div>
+      <div class="qg-text">
+        <p class="statement">The target sits between what users need and what our dependencies allow.</p>
+        <ul>
+          <li><b>Requirement</b><span>What users of each operation (R1 Provision, R2 Modify…) need</span></li>
+          <li><b>Dependencies</b><span>Their SLOs set our ceiling; their SLAs limit our SLA</span></li>
+          <li><b>Measured</b><span>4 weeks of data, rounded down</span></li>
+          <li><b>SLA</b><span>Looser than the SLO, by about half a "nine"</span></li>
+        </ul>
+        <p class="maps">Need above the ceiling? Engineer for it, ask the dependency for more, or the application runs active-active across sites</p>
+      </div>
+    </div>
+    <aside class="notes">
+      Every target has a rationale. Dependencies in series multiply, so OpenShift, storage and network
+      together allow at most about 99.75%. Users need 99%. We measured 99.71%, rounded down to 99.5%.
+      The SLA is looser still, 99%. If users needed more than the ceiling, that becomes a visible decision.
+    </aside>
+  </section>
+
   <!-- 5. Five steps — who does what -->
   <section id="steps-slide">
     <h2 style="margin-bottom:0.3em">Five steps — who does what</h2>
@@ -348,7 +694,7 @@
       <div class="panel" data-i="0">
         <p class="ptitle"><b>Step 1 · Create the SLO document</b> — who are the users, and what do we measure?</p>
         <div class="cols">
-          <div class="col"><h4>Who does it</h4><div class="chips"><span class="chip r-arc">Architect</span><span class="chip r-so">Service owner</span></div><p class="hint">interview <span class="chip r-usr sm">Users</span></p></div>
+          <div class="col"><h4>Who does it</h4><div class="chips"><span class="chip r-arc">Architect</span><span class="chip r-so">Team leader</span></div><p class="hint">interview <span class="chip r-usr sm">Users</span></p></div>
           <div class="arrow2">➜</div>
           <div class="col"><h4>Produces</h4><div class="chips"><span class="doc">Service overview</span><span class="doc">Requirements (R1…)</span><span class="doc">≤ 5 SLIs (S1…)</span></div></div>
           <div class="arrow2">➜</div>
@@ -359,7 +705,7 @@
       <div class="panel" data-i="1">
         <p class="ptitle"><b>Step 2 · Build and measure for SLO targets</b> — what target is good enough?</p>
         <div class="cols">
-          <div class="col"><h4>Who does it</h4><div class="chips"><span class="chip r-arc">Architect</span><span class="chip r-so">Service owner</span></div><p class="hint">4 weeks of data, rounded down</p></div>
+          <div class="col"><h4>Who does it</h4><div class="chips"><span class="chip r-arc">Architect</span><span class="chip r-so">Team leader</span></div><p class="hint">4 weeks of data, rounded down</p></div>
           <div class="arrow2">➜</div>
           <div class="col"><h4>Produces</h4><div class="chips"><span class="doc">Queries / probes</span><span class="doc">SLO targets</span><span class="doc">Error budgets</span><span class="doc">Rationale</span><span class="doc key">Error budget policy</span></div></div>
           <div class="arrow2">➜</div>
@@ -368,9 +714,9 @@
       </div>
 
       <div class="panel" data-i="2">
-        <p class="ptitle"><b>Step 3 · Send for approval</b> — do the people who build and run it accept the targets and the consequences?</p>
+        <p class="ptitle"><b>Step 3 · Send for approval</b> — are the targets sound, and can the people who run it meet them?</p>
         <div class="cols">
-          <div class="col"><h4>Who does it</h4><div class="chips"><span class="chip r-dev">Dev lead</span><span class="chip r-ops">On-call lead</span></div><p class="hint">reviewers confirm, in one meeting with the authors</p></div>
+          <div class="col"><h4>Who does it</h4><div class="chips"><span class="chip r-dev">Peer architect</span><span class="chip r-ops">On-call lead</span></div><p class="hint">reviewers confirm, in one meeting with the authors</p></div>
           <div class="arrow2">➜</div>
           <div class="col"><h4>Produces</h4><div class="chips"><span class="doc key">SLO document</span><span class="doc key">Error budget policy</span><span class="doc">Revisit date</span></div></div>
           <div class="arrow2">➜</div>
@@ -392,7 +738,7 @@
       <div class="panel" data-i="4">
         <p class="ptitle"><b>Step 5 · Review and improve</b> — are the targets still right? <span class="hint">(loops back to Step 4)</span></p>
         <div class="cols">
-          <div class="col"><h4>Who does it</h4><div class="chips"><span class="chip r-arc">Architect</span><span class="chip r-so">Service owner</span></div><p class="hint">on the revisit date: monthly, then quarterly</p></div>
+          <div class="col"><h4>Who does it</h4><div class="chips"><span class="chip r-arc">Architect</span><span class="chip r-so">Team leader</span></div><p class="hint">on the revisit date: monthly, then quarterly</p></div>
           <div class="arrow2">➜</div>
           <div class="col"><h4>Produces</h4><div class="chips"><span class="doc">New SLO doc version</span><span class="doc">Change log entry</span><span class="doc">New revisit date</span></div></div>
           <div class="arrow2">➜</div>
@@ -403,7 +749,7 @@
       <div class="panel" data-i="5">
         <p class="ptitle"><b>When ready · Publish the SLA</b> — what do we promise consumers? <span class="hint">(after ~1 quarter of meeting the SLO)</span></p>
         <div class="cols">
-          <div class="col"><h4>Who does it</h4><div class="chips"><span class="chip r-arc">Architect</span><span class="chip r-so">Service owner</span></div><p class="hint">agreed with <span class="chip r-usr sm">Consumer reps</span></p></div>
+          <div class="col"><h4>Who does it</h4><div class="chips"><span class="chip r-arc">Architect</span><span class="chip r-so">Team leader</span></div><p class="hint">agreed with <span class="chip r-usr sm">Consumer reps</span></p></div>
           <div class="arrow2">➜</div>
           <div class="col"><h4>Produces</h4><div class="chips"><span class="doc key">One-page SLA</span><span class="doc">Monthly SLA report</span></div></div>
           <div class="arrow2">➜</div>
@@ -413,8 +759,8 @@
     </div>
 
     <div class="legend">
-      <span><span class="chip r-arc">Architect</span> <span class="chip r-so">Service owner</span> <span class="lt">authors</span></span>
-      <span><span class="chip r-dev">Dev lead</span> <span class="chip r-ops">On-call lead</span> <span class="lt">reviewers</span></span>
+      <span><span class="chip r-arc">Architect</span> <span class="chip r-so">Team leader</span> <span class="lt">authors</span></span>
+      <span><span class="chip r-dev">Peer architect</span> <span class="chip r-ops">On-call lead</span> <span class="lt">reviewers</span></span>
       <span><span class="chip r-dm">Department manager</span> <span class="lt">approver</span></span>
       <span><span class="chip r-usr">Users / consumers</span></span>
     </div>
@@ -425,8 +771,8 @@
 
     <aside class="notes">
       Press → to walk through the steps. For each: who does the work, what they produce, who signs it off.
-      The process is filling in one document, the SLO document. The authors (architect + service owner)
-      fill it in at Steps 1–2. At Step 3 the dev lead and on-call lead confirm the targets and the error
+      The process is filling in one document, the SLO document. The authors (architect + team leader)
+      fill it in at Steps 1–2. At Step 3 a peer architect and the on-call lead confirm the targets and the error
       budget policy, and the department manager approves; the department manager also settles disagreements.
       Steps 4 and 5 are a loop: watch, review, update the document, watch again. The SLA comes last,
       once the SLOs have been met for about a quarter, agreed with consumer representatives.
@@ -492,7 +838,9 @@
     <div class="cards">
       <div class="card"><h3>The framework</h3>
         <p><a href="https://github.com/Idan-Maimon/sla-framework">Repository</a> — start with the README</p>
-        <p><a href="https://github.com/Idan-Maimon/sla-framework/blob/main/guide/2-the-steps.md">Step-by-step guide</a></p>
+        <p><a href="https://github.com/Idan-Maimon/sla-framework/blob/main/guide/2-framework.md">The framework</a></p>
+        <p><a href="https://github.com/Idan-Maimon/sla-framework/blob/main/guide/3-error-budget.md">The error budget</a></p>
+        <p><a href="https://github.com/Idan-Maimon/sla-framework/blob/main/guide/4-choosing-targets.md">Choosing the SLO and SLA</a></p>
         <p><a href="https://github.com/Idan-Maimon/sla-framework/tree/main/templates">Templates</a></p></div>
       <div class="card"><h3>Example</h3>
         <p><a href="https://github.com/Idan-Maimon/sla-framework/tree/main/examples/hcp-kubevirt-platform">HCP + KubeVirt platform</a> — SLO document, error budget policy, SLA draft</p></div>
@@ -531,6 +879,20 @@
     slide.querySelector('.track-fill').style.width = (i / 5 * 100) + '%';
   }
   ['ready', 'slidechanged', 'fragmentshown', 'fragmenthidden'].forEach(e => Reveal.on(e, updateSteps));
+  // Conversations slide: each → shows the next conversation
+  function updateTalk() {
+    const slide = document.getElementById('talk-slide');
+    if (!slide) return;
+    const i = slide.querySelectorAll('.talk-driver.visible').length;   // 0..3
+    slide.querySelectorAll('.ex').forEach(g => g.classList.toggle('active', +g.dataset.i === i));
+    slide.querySelectorAll('.dot').forEach(d => d.classList.toggle('on', +d.dataset.i === i));
+    // restart the characters' jump for every conversation
+    const svg = slide.querySelector('.talk');
+    svg.classList.remove('talking');
+    void svg.getBoundingClientRect();
+    if (Reveal.getCurrentSlide() === slide) svg.classList.add('talking');
+  }
+  ['ready', 'slidechanged', 'fragmentshown', 'fragmenthidden'].forEach(e => Reveal.on(e, updateTalk));
 
 </script>
 </body>

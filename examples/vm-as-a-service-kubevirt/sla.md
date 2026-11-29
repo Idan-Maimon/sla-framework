@@ -25,15 +25,26 @@ Measured per calendar month.
 
 Live status: *VM-as-a-Service SLO dashboard* · Monthly report: service catalog page
 
-## Support
+## Shared responsibility
 
-| Priority | Example | First response | Hours |
-|---|---|---|---|
-| P1: service down | Many VMs unreachable, no VMs can be created | 15 min | 24×7 |
-| P2: seriously degraded | Creates very slow; a single team's production VMs down | 1 h | 24×7 |
-| P3: minor issue / question | One test VM misbehaving; how-to questions | 1 business day | Business hours |
+This SLA is a shared-responsibility agreement. Up to 7 h 12 min of VM downtime a month is inside
+the promise, and each side plans for it.
 
-How to get help: ticket queue *VMaaS*, or the on-call page for P1.
+| Who | Is responsible for |
+|---|---|
+| **We** (virtualization team) | Running VMs across three zones, with self-service creation and live migration during maintenance, and keeping them reachable at least 99% of the time |
+| **You** (the consumer) | Running critical applications on at least 2 VMs. An application that needs more than 99% runs active-active across two sites. |
+
+## Severity and support
+
+| Severity | When | Example | First response | Hours |
+|---|---|---|---|---|
+| **Sev-1** | A promise is broken: the month's allowance is used up | VMs have been unreachable for 7 h 12 min this month and are still down | 15 min | 24×7 |
+| **Sev-2** | Down or degraded, within the promise | Many VMs unreachable for 30 min; creates very slow; a single team's production VMs down | 1 h | 24×7 |
+| **Sev-3** | Minor issue or question | One test VM misbehaving; how-to questions | 1 business day | Business hours |
+
+On-call raises a Sev-2 to Sev-1 when the month's allowance runs out.
+How to get help: ticket queue *VMaaS*, or the on-call page for Sev-1 and Sev-2.
 
 ## Maintenance
 

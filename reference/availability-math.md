@@ -34,4 +34,6 @@ Workbook rule: a critical dependency must be **at least as reliable** as the tas
 it. If it isn't, add defences (caching, retries, graceful degradation) or choose a different
 component.
 
+How these numbers are used to set an SLO and an SLA: [choosing the SLO and SLA](../guide/4-choosing-targets.md).
+
 Further reading: [The Calculus of Service Availability (ACM Queue)](https://queue.acm.org/detail.cfm?id=3096459)

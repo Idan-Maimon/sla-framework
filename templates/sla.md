@@ -26,14 +26,27 @@ Measured per **calendar month**.
 
 Live status: `<dashboard link>` · Monthly report: `<where>`
 
-## Support
+## Shared responsibility
 
-| Priority | Example | First response | Hours |
-|---|---|---|---|
-| P1: service down | `<…>` | `<15 min>` | `<24×7>` |
-| P2: seriously degraded | `<…>` | `<1 h>` | `<24×7 / business hours>` |
-| P3: minor issue / question | `<…>` | `<1 business day>` | Business hours |
+This SLA is a shared-responsibility agreement. Downtime inside the promise above is expected, and
+each side plans for it.
 
+| Who | Is responsible for |
+|---|---|
+| **We** (`<service team>`) | `<What the service is built to do for uptime, e.g. builds every cluster across three zones, with self-healing worker nodes and a self-service API, to meet the promise above>` |
+| **You** (the consumer) | `<Designing your application for the uptime it needs. If it needs more than the promise above, run it active-active across sites.>` |
+
+## Severity and support
+
+The severity follows the promise: an incident that breaks it is Sev-1.
+
+| Severity | When | Example | First response | Hours |
+|---|---|---|---|---|
+| **Sev-1** | The incident breaks a promise: it uses up the month's remaining allowance | `<…>` | `<15 min>` | `<24×7>` |
+| **Sev-2** | Down or degraded, within the promise | `<…>` | `<1 h>` | `<24×7 / business hours>` |
+| **Sev-3** | Minor issue or question | `<…>` | `<1 business day>` | Business hours |
+
+On-call raises a Sev-2 to Sev-1 when the month's allowance runs out.
 How to get help: `<ticket queue / channel>`
 
 ## Maintenance

@@ -30,10 +30,23 @@ Measured per calendar month. Targets will sit **below** the internal SLOs (frame
 
 Live status: `<SLO dashboard>` · Monthly report: `<service catalog page>`
 
-## Support
+## Shared responsibility
 
-`TBD`: priorities, response times and hours to be agreed with the platform and OCP enablement
-teams. The OCP enablement team is the first contact for workload and GitOps questions.
+This SLA is a shared-responsibility agreement. Downtime inside the promise above is expected, and
+each side plans for it.
+
+| Who | Is responsible for |
+|---|---|
+| **The platform** | Building every cluster across three zones, with self-healing worker nodes and a self-service API, to meet the promise above |
+| **The tenant** | Designing applications for the uptime they need: spread across the three zones, and **active-active across two clusters in different sites** for applications that need close to 100% |
+
+## Severity and support
+
+Severity follows the department default: an incident that breaks a promise (uses up the month's
+allowance) is **Sev-1**; a cluster outage within the promise is **Sev-2**; minor issues are **Sev-3**.
+
+`TBD`: response times and hours to be agreed with the platform and OCP enablement teams. The OCP
+enablement team is the first contact for workload and GitOps questions.
 
 ## Maintenance and upgrades
 

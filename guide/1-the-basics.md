@@ -36,23 +36,45 @@ error budget = 100% − SLO
 > SLO 99% → the budget is 1%. With 10,000 creates in 4 weeks, **100 may fail or be slow**.
 > One bad upgrade that broke 30 creates used **30% of the budget**.
 
-The error budget turns reliability into a simple rule everyone can follow:
+The error budget turns reliability into a simple rule everyone can follow, a decision tree with three results:
 
-| Budget left? | What we do |
+| Budget used (last 4 weeks) | What we do |
 |---|---|
-| ✅ Yes | Ship features, upgrade, experiment. Unused budget is wasted. |
-| ❌ No | Pause risky changes and fix reliability until the budget recovers. |
+| 🟢 Less than 50% | Ship features, upgrade, experiment. Unused budget is wasted. |
+| 🟡 50% to 100% | Risky changes need an extra OK; reliability work moves up. |
+| 🔴 Used up | Pause risky changes and fix reliability until the budget recovers. |
 
-The budget decides, not opinions. That rule is written in the **error budget policy**.
+The budget decides, not opinions. That rule is written in the **error budget policy**. For managers,
+the budget shows where each team's work should go: [the error budget](3-error-budget.md).
 
-## SLA — the promise to consumers
+## SLA — a shared responsibility
 
 A **Service Level Agreement** is what we *promise* consumers, plus what happens if we break the promise.
 
-> *"VM provisioning: 97% within 5 minutes per month. P1 support response: 15 minutes, 24×7."*
+> *"VM provisioning: 97% within 5 minutes per month. Sev-1 support response: 15 minutes, 24×7."*
 
 - The SLA is always **looser than the SLO**, so we notice and react before breaking the promise.
 - It comes **last**: first prove the SLO works, then promise something.
+- How the targets are chosen, from requirements and dependencies: [choosing the SLO and SLA](4-choosing-targets.md).
+
+**The SLA is a shared-responsibility agreement.** It states how much downtime the service may have
+in a month. Each side owns its part:
+
+| Who | Is responsible for |
+|---|---|
+| **The platform** (e.g. the OpenShift cluster team) | Building every cluster across three zones, with self-healing worker nodes and a self-service API, to meet the SLA |
+| **The application team** | Designing the application for the uptime it needs. An application that needs close to 100% runs **active-active across sites**, so it keeps running when one cluster or site is down |
+
+**The SLA sets the severity.** Downtime inside the SLA is expected and planned for:
+
+| Severity | When | Example (cluster uptime SLA 99.5% = 3 h 36 min a month) |
+|---|---|---|
+| **Sev-1** | The incident **breaks the SLA**: it uses up the month's remaining SLA allowance | The cluster has been down 3 h 36 min this month, and is still down |
+| **Sev-2** | The service is down or degraded, **within the SLA** | A cluster is down for 40 min; active-active applications keep running on the other site |
+| **Sev-3** | Minor issue or question | One node slow to restart; a how-to question |
+
+On-call watches the remaining SLA allowance during a Sev-2 and raises it to **Sev-1** when the
+allowance runs out, not after the month ends.
 
 ## How they fit together
 
@@ -63,15 +85,16 @@ A **Service Level Agreement** is what we *promise* consumers, plus what happens 
                                 └── 100% − SLO = error budget ──▶ error budget policy (what we do)
 ```
 
-## Three roles
+## Who is involved
 
-The workbook names three parties who must agree. In our organisation:
+The workbook names three parties who must agree: the product owner, the developers and the
+operators. In our organisation:
 
-| Workbook role | Here | Their question |
+| Who | Role in the framework | Their question |
 |---|---|---|
-| Product owner | **Service owner** (team manager) | "Is this target good enough for our users?" |
-| Developers | **The team building the service** | "Will we really pause features when the budget runs out?" |
-| Operators / SRE | **Whoever runs it and is on call** (often the same team) | "Can we meet this without heroics?" |
-
-An **architect** reviews the SLO document for technical accuracy. Disagreements go to the
-**department manager**.
+| **Architect** | Designs the service; author of the SLO document | "Do the SLIs and targets reflect what users need?" |
+| **Team leader** (service owner) | Author; commits the engineers to act on the error budget | "Will we really pause features when the budget runs out?" |
+| **Engineers** | Build and change the service | "Can we build the measurement?" |
+| **On-call lead** | Reviewer, for the people who run the service | "Can we meet this without heroics?" |
+| **Peer architect** | Reviewer, for technical soundness | "Do the SLIs and targets hold up?" |
+| **Department manager** | Approver; settles disagreements | "Is this right for our users and our department?" |

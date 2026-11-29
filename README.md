@@ -19,19 +19,19 @@ flowchart LR
     S5 -. when ready .-> SLA["Publish the SLA"]
 ```
 
-**The process is filling in one document**, the SLO document. The authors (architect + service owner)
-fill it in, the dev lead and on-call lead review it, and the department manager approves it.
+**The process is filling in one document**, the SLO document. The authors (architect + team leader)
+fill it in, a peer architect and the on-call lead review it, and the department manager approves it.
 
 | Step | Question it answers | Output |
 |---|---|---|
 | **1. Create the SLO document** | Who uses the service, and what do we measure? | Service overview, requirements (R1…), ≤ 5 SLIs (S1…) |
 | **2. Build and measure for SLO targets** | What target is good enough? | Working measurement, SLO targets over a 4-week rolling window, error budgets, rationale, **error budget policy** |
-| **3. Send for approval** | Do the people who build and run it accept the targets and the consequences? | Approved **SLO document** + **error budget policy** |
+| **3. Send for approval** | Are the targets sound, and can the people who run the service meet them? | Approved **SLO document** + **error budget policy** |
 | **4. Watch** | Are we on track right now? | Dashboard + error budget alerts |
 | **5. Review and improve** | Are the targets still right? | New document version: monthly at first, quarterly later |
 | **When ready: publish the SLA** | What do we promise consumers? | Short **SLA**, looser than the SLO, once the SLO has proven stable |
 
-👉 Full step-by-step instructions: **[guide/2-the-steps.md](guide/2-the-steps.md)**
+👉 The full framework: **[guide/2-framework.md](guide/2-framework.md)**
 
 ## Where do I start?
 
@@ -55,8 +55,9 @@ These four conditions come straight from the SRE Workbook:
 | Folder | For | Read time |
 |---|---|---|
 | [`guide/1-the-basics.md`](guide/1-the-basics.md) | Everyone — SLI, SLO, error budget, SLA in plain words | 5 min |
-| [`guide/2-the-steps.md`](guide/2-the-steps.md) | Team leads — the step-by-step guide | 15 min |
-| [`guide/3-sli-menu.md`](guide/3-sli-menu.md) | Engineers — ready-made SLIs to pick from | 5 min |
+| [`guide/2-framework.md`](guide/2-framework.md) | Team leads — the framework: principles, roles, artifacts, lifecycle, cadence, governance, and the details of each step | 15 min |
+| [`guide/3-error-budget.md`](guide/3-error-budget.md) | Department managers and team leads — how the error budget works and how to use it to decide where work goes | 10 min |
+| [`guide/4-choosing-targets.md`](guide/4-choosing-targets.md) | Authors and reviewers — how the SLO and SLA are set from the requirement, the dependencies and measured data | 10 min |
 | [`templates/`](templates/) | Copy these: SLO document, error budget policy, SLA | — |
 | [`examples/vm-as-a-service-kubevirt/`](examples/vm-as-a-service-kubevirt/) | A short filled-in example (illustrative numbers) | 10 min |
 | [`examples/hcp-kubevirt-platform/`](examples/hcp-kubevirt-platform/) | A real service in progress: hosted OpenShift clusters on KubeVirt, targets set before production data | 15 min |

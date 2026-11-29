@@ -9,7 +9,7 @@
 | **Status** | Draft |
 | **Version** | 0.1 |
 | **Authors** | Platform architect · `<platform service owner>` |
-| **Reviewers** | `<dev lead>` · `<on-call lead>` |
+| **Reviewers** | `<peer architect>` · `<on-call lead>` |
 | **Approver** | `<department manager>` |
 | **Approval date** | — |
 | **Revisit date** | 4 weeks after measurement goes live, then monthly for the first quarter |

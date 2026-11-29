@@ -2,14 +2,14 @@
 
 > Based on [SRE Workbook Appendix A — Example SLO Document](https://sre.google/workbook/slo-document/).
 > Keep it short. Replace everything in `<…>`. Store in git next to the service code.
-> How to fill it in: [the steps](../guide/2-the-steps.md).
+> How to fill it in: [the framework](../guide/2-framework.md).
 
 | | |
 |---|---|
 | **Status** | Draft / Approved |
 | **Version** | 1.0 |
 | **Authors** | `<architect>` · `<service owner>` |
-| **Reviewers** | `<dev lead>` · `<on-call lead>` |
+| **Reviewers** | `<peer architect>` · `<on-call lead>` |
 | **Approver** | `<department manager>` |
 | **Approval date** | |
 | **Revisit date** | `<monthly for the first quarter, then quarterly>` |

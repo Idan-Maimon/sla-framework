@@ -26,13 +26,27 @@
 This policy is **not a punishment** for missing SLOs. Stopping change is undesirable. The policy
 gives the team permission to focus on reliability when the data says it's needed.
 
-## When the SLO is met
+## The decision tree
 
-Releases and changes continue as normal.
+Measured on the error budget used over the **last 4 weeks**, per SLO. How to read it, with
+examples: [the error budget](../guide/3-error-budget.md#the-decision-tree). The state of the service is
+the worst state of its SLOs. Every SLO dashboard shows it.
 
-## When the error budget is used up (SLO missed over the last 4 weeks)
+| State | Budget used | What the team does |
+|---|---|---|
+| 🟢 **Green** | less than 50% | Releases and changes continue as normal. |
+| 🟡 **Yellow** | 50% to 100% | See *Yellow* below. |
+| 🔴 **Red** | 100%: SLO missed | See *Red* below. |
 
-- **Freeze** all changes and releases except urgent (P1) fixes and security patches, until the service is back within its SLO.
+## Yellow: budget 50% to 100% used
+
+- Risky changes (upgrades, migrations, changes to shared components) need the OK of the **team leader and the on-call lead** before they start.
+- The reliability items behind the budget used so far move to the **top of the backlog**.
+- Large changes that can wait are planned for when the service is green again.
+
+## Red: error budget used up (SLO missed over the last 4 weeks)
+
+- **Freeze** all changes and releases except urgent fixes and security patches, until the service is back within its SLO.
 - The team **must** work on reliability if:
   - a bug or a procedural mistake in our own service used up the budget, or
   - a post-incident review shows a dependency we could make less critical.
@@ -55,4 +69,5 @@ decides.
 
 An error budget is `100% − SLO`. With a 99.9% SLO and 1,000,000 requests in 4 weeks, up to 1,000
 can fail before the SLO is missed. While budget remains, the team can take risks. When it's gone,
-the team reduces risk until it recovers.
+the team reduces risk until it recovers. More, including the decision tree and how managers use
+the budget: [the error budget](../guide/3-error-budget.md).

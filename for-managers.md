@@ -11,6 +11,11 @@ which is free, widely used and tool-independent.
 - Today each team describes "how good" its service is differently, or not at all.
 - Arguments about outages and priorities are based on opinion.
 - With an **error budget**, data decides when a team works on features and when it works on reliability.
+  It is your tool to see, per service, where the work should go: green, yellow or red.
+  See [the error budget](guide/3-error-budget.md).
+- The **SLA is a shared responsibility**: we build every cluster across three zones, with self-healing
+  worker nodes and a self-service API, to meet its SLA, and applications that need close to 100% run active-active across sites. Downtime within the SLA is a
+  Sev-2; breaking the SLA is a Sev-1.
 
 ## What each team produces
 

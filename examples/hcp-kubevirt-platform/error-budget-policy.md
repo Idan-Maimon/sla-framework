@@ -7,7 +7,7 @@
 | | |
 |---|---|
 | **Authors** | Platform architect · `<platform service owner>` |
-| **Reviewers** | `<dev lead>` · `<on-call lead>` |
+| **Reviewers** | `<peer architect>` · `<on-call lead>` |
 | **Approver** | `<department manager>` |
 | **Approval date** / **Revisit date** | — / with the SLO document |
 | **Applies to** | SLOs in the [SLO document](slo-document.md) |
@@ -25,7 +25,7 @@ The default policy freezes "changes and releases". For this platform:
 
 | Frozen when the budget is gone | **Not** frozen |
 |---|---|
-| Platform releases: workflow and controller code, catalog changes | P1 fixes and security patches (default) |
+| Platform releases: workflow and controller code, catalog changes | Urgent fixes and security patches (default) |
 | Hub (MCE), KV cluster and seed cluster upgrades | **Tenant-initiated changes**: creating, scaling and upgrading their own clusters through the catalog. The freeze protects tenants and does not block them. |
 | Changes to warm-pool or inventory settings, unless the change is the fix | Worker rolls forced by the **version-skew deadline**, treated like security patches. Missing the deadline would push clusters out of support. |
 | New tenant onboarding waves (single tenants still allowed) | Capacity additions (new KV cluster, more servers). They add capacity and do not change how the platform behaves. |

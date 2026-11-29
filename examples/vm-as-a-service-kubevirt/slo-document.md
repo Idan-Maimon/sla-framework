@@ -7,7 +7,7 @@
 | **Status** | Approved |
 | **Version** | 1.1 |
 | **Authors** | Platform architect · Virtualization team tech lead (service owner) |
-| **Reviewers** | Virtualization dev lead · On-call lead |
+| **Reviewers** | Peer architect · On-call lead |
 | **Approver** | Department manager |
 | **Approval date** | 2027-02-01 |
 | **Revisit date** | 2027-03-01 (monthly during the first quarter) |
