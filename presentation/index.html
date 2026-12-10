@@ -69,7 +69,13 @@
     .checklist li::before { content: "✔"; color: var(--good); position: absolute; left: 0; }
 
     /* ---- Slide 5: steps walkthrough ---- */
-    .track { position: relative; display: flex; justify-content: space-between; width: 92%; margin: 0 auto 0.5em; }
+    .track { position: relative; display: flex; justify-content: space-between; width: 92%; margin: 0 auto 1.5em; }
+    .loop { position: absolute; left: 50%; right: 2em; top: 3.05em; height: 0.6em; border: 3px dashed var(--accent);
+            border-top: none; border-radius: 0 0 0.6em 0.6em; }
+    .loop::before { content: ""; position: absolute; left: -9px; top: -11px; border-left: 7.5px solid transparent;
+            border-right: 7.5px solid transparent; border-bottom: 11px solid var(--accent); }
+    .loop b { position: absolute; left: 50%; bottom: -1.25em; transform: translateX(-50%); font-size: 0.42em;
+            font-weight: 600; color: var(--accent); white-space: nowrap; background: #fff; padding: 0 0.4em; }
     .track-line { position: absolute; top: 0.95em; left: 3%; right: 3%; height: 6px; background: #dfe5ee; border-radius: 3px; }
     .track-fill { height: 100%; width: 0; background: var(--accent); border-radius: 3px; transition: width 0.6s ease; }
     .node { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; width: 4em; }
@@ -645,7 +651,7 @@
       <div class="node" data-i="2"><span>3</span><em>Approve</em></div>
       <div class="node" data-i="3"><span>4</span><em>Watch</em></div>
       <div class="node" data-i="4"><span>5</span><em>Review</em></div>
-      <div class="node" data-i="5"><span>★</span><em>SLA</em></div>
+      <div class="loop" aria-label="Step 5 loops back to Step 3"><b>back to Step 3</b></div>
     </div>
 
     <div class="panels">
@@ -663,9 +669,9 @@
       <div class="panel" data-i="1">
         <p class="ptitle"><b>Step 2 · Build and measure for SLO targets</b> — what target is good enough?</p>
         <div class="cols">
-          <div class="col"><h4>Who does it</h4><div class="chips"><span class="chip r-arc">Architect</span><span class="chip r-so">Team leader</span></div><p class="hint">4 weeks of data, rounded down</p></div>
+          <div class="col"><h4>Who does it</h4><div class="chips"><span class="chip r-so">Team leader</span></div><p class="hint">supported by <span class="chip r-arc sm">Architect</span> on the targets · 4 weeks of data, rounded down</p></div>
           <div class="arrow2">➜</div>
-          <div class="col"><h4>Produces</h4><div class="chips"><span class="doc">Queries / probes</span><span class="doc">SLO targets</span><span class="doc">Error budgets</span><span class="doc">Rationale</span><span class="doc key">Error budget policy</span></div></div>
+          <div class="col"><h4>Produces</h4><div class="chips"><span class="doc">Queries / probes</span><span class="doc">Grafana dashboards</span><span class="doc">Alerts</span><span class="doc">SLO targets</span><span class="doc">Error budgets</span><span class="doc">Rationale</span><span class="doc key">Error budget policy</span></div></div>
           <div class="arrow2">➜</div>
           <div class="col"><h4>Approved by</h4><div class="chips"><span class="none">No sign-off yet</span></div><p class="hint">approved at Step 3</p></div>
         </div>
@@ -674,46 +680,36 @@
       <div class="panel" data-i="2">
         <p class="ptitle"><b>Step 3 · Send for approval</b> — are the targets sound, and can the people who run it meet them?</p>
         <div class="cols">
-          <div class="col"><h4>Who does it</h4><div class="chips"><span class="chip r-dev">Peer architect</span><span class="chip r-ops">On-call lead</span></div><p class="hint">reviewers confirm, in one meeting with the authors</p></div>
+          <div class="col"><h4>Who does it</h4><div class="chips"><span class="chip r-arc">Architect</span><span class="chip r-so">Team leader</span></div><p class="hint">reviewed by <span class="chip r-dev sm">Peer architect</span> <span class="chip r-ops sm">On-call lead</span> · SLA agreed with <span class="chip r-usr sm">Consumer reps</span></p></div>
           <div class="arrow2">➜</div>
-          <div class="col"><h4>Produces</h4><div class="chips"><span class="doc key">SLO document</span><span class="doc key">Error budget policy</span><span class="doc">Revisit date</span></div></div>
+          <div class="col"><h4>Produces</h4><div class="chips"><span class="doc key">SLO document</span><span class="doc key">Error budget policy</span><span class="doc key">SLA</span><span class="doc">Revisit date</span></div></div>
           <div class="arrow2">➜</div>
-          <div class="col"><h4>Approved by</h4><div class="chips"><span class="chip r-dm">Department manager</span></div><p class="hint">settles disagreements · stored in git next to the code</p></div>
+          <div class="col"><h4>Approved by</h4><div class="chips"><span class="chip r-dm">Department manager</span></div><p class="hint">SLA: draft first, targets after a quarter of met SLOs · settles disagreements</p></div>
         </div>
       </div>
 
       <div class="panel" data-i="3">
         <p class="ptitle"><b>Step 4 · Watch</b> — are we on track right now?</p>
         <div class="cols">
-          <div class="col"><h4>Who does it</h4><div class="chips"><span class="chip r-ops">On-call</span></div></div>
+          <div class="col"><h4>Who does it</h4><div class="chips"><span class="chip r-ops">On-call</span><span class="chip r-so">Team leader</span><span class="chip r-dm">Department manager</span></div><p class="hint">use the dashboards and alerts · follow the decision tree</p></div>
           <div class="arrow2">➜</div>
-          <div class="col"><h4>Produces</h4><div class="chips"><span class="doc">SLO dashboard</span><span class="doc">Error budget alerts</span></div></div>
+          <div class="col"><h4>Produces</h4><div class="chips"><span class="none">Nothing</span></div></div>
           <div class="arrow2">➜</div>
-          <div class="col"><h4>Approved by</h4><div class="chips"><span class="none">No sign-off</span></div><p class="hint">whole team checks it weekly</p></div>
+          <div class="col"><h4>Approved by</h4><div class="chips"><span class="none">No sign-off</span></div><p class="hint">the error budget policy decides · checked weekly</p></div>
         </div>
       </div>
 
       <div class="panel" data-i="4">
-        <p class="ptitle"><b>Step 5 · Review and improve</b> — are the targets still right? <span class="hint">(loops back to Step 4)</span></p>
+        <p class="ptitle"><b>Step 5 · Review and improve</b> — are the targets still right? <span class="hint">(loops back to Step 3)</span></p>
         <div class="cols">
           <div class="col"><h4>Who does it</h4><div class="chips"><span class="chip r-arc">Architect</span><span class="chip r-so">Team leader</span></div><p class="hint">on the revisit date: monthly, then quarterly</p></div>
           <div class="arrow2">➜</div>
           <div class="col"><h4>Produces</h4><div class="chips"><span class="doc">New SLO doc version</span><span class="doc">Change log entry</span><span class="doc">New revisit date</span></div></div>
           <div class="arrow2">➜</div>
-          <div class="col"><h4>Approved by</h4><div class="chips"><span class="chip r-dm">Department manager</span></div><p class="hint">reviewers confirm if targets changed</p></div>
+          <div class="col"><h4>Approved by</h4><div class="chips"><span class="none">No sign-off yet</span></div><p class="hint">approved at Step 3</p></div>
         </div>
       </div>
 
-      <div class="panel" data-i="5">
-        <p class="ptitle"><b>When ready · Publish the SLA</b> — what do we promise consumers? <span class="hint">(after ~1 quarter of meeting the SLO)</span></p>
-        <div class="cols">
-          <div class="col"><h4>Who does it</h4><div class="chips"><span class="chip r-arc">Architect</span><span class="chip r-so">Team leader</span></div><p class="hint">agreed with <span class="chip r-usr sm">Consumer reps</span></p></div>
-          <div class="arrow2">➜</div>
-          <div class="col"><h4>Produces</h4><div class="chips"><span class="doc key">One-page SLA</span><span class="doc">Monthly SLA report</span></div></div>
-          <div class="arrow2">➜</div>
-          <div class="col"><h4>Approved by</h4><div class="chips"><span class="chip r-dm">Department manager</span></div><p class="hint">then published in the service catalog</p></div>
-        </div>
-      </div>
     </div>
 
     <div class="legend">
@@ -724,16 +720,17 @@
     </div>
 
     <!-- invisible drivers: each → press reveals the next step -->
-    <span class="fragment step-driver"></span><span class="fragment step-driver"></span><span class="fragment step-driver"></span>
+    <span class="fragment step-driver"></span><span class="fragment step-driver"></span>
     <span class="fragment step-driver"></span><span class="fragment step-driver"></span>
 
     <aside class="notes">
       Press → to walk through the steps. For each: who does the work, what they produce, who signs it off.
-      The process is filling in one document, the SLO document. The authors (architect + team leader)
-      fill it in at Steps 1–2. At Step 3 a peer architect and the on-call lead confirm the targets and the error
-      budget policy, and the department manager approves; the department manager also settles disagreements.
-      Steps 4 and 5 are a loop: watch, review, update the document, watch again. The SLA comes last,
-      once the SLOs have been met for about a quarter, agreed with consumer representatives.
+      Step 1: the architect and team leader create the SLO document. Step 2: the team leader builds the
+      measurement, Grafana dashboards and alerts, and sets the targets with the architect's support. Step 3: a peer
+      architect and the on-call lead review, consumer representatives agree the SLA, and the department manager
+      approves. The SLA is a draft first; its targets are approved once the SLOs have been met for about a quarter.
+      Step 4: on-call, the team leader and the department manager watch the dashboards and follow the decision tree.
+      Step 5: the authors review and update the document, which goes back to Step 3 for approval.
     </aside>
   </section>
 
@@ -827,14 +824,14 @@
   function updateSteps() {
     const slide = document.getElementById('steps-slide');
     if (!slide) return;
-    const i = slide.querySelectorAll('.step-driver.visible').length;   // 0..5
+    const i = slide.querySelectorAll('.step-driver.visible').length;   // 0..4
     slide.querySelectorAll('.node').forEach(n => {
       const k = +n.dataset.i;
       n.classList.toggle('done', k < i);
       n.classList.toggle('current', k === i);
     });
     slide.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', +p.dataset.i === i));
-    slide.querySelector('.track-fill').style.width = (i / 5 * 100) + '%';
+    slide.querySelector('.track-fill').style.width = (i / 4 * 100) + '%';
   }
   ['ready', 'slidechanged', 'fragmentshown', 'fragmenthidden'].forEach(e => Reveal.on(e, updateSteps));
   // Conversations slide: each → shows the next conversation
