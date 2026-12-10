@@ -64,6 +64,10 @@ flowchart TD
 | 🔴 **Red**, our own cause | Freezes all changes and releases except urgent fixes and security patches. Works on reliability until the service is back within its SLO. | Moves feature commitments out. Checks the post-incident review has a high-priority action. |
 | 🔴 **Red**, outside cause | Freezes changes and releases the same way. The team may keep developing features, because fixing someone else's outage is not in its hands. | Follows up with the team or owner that caused it. |
 
+Each service writes in its error budget policy **what the freeze covers**: one table of the change
+types that are frozen (e.g. feature delivery, platform upgrades) and one of those that continue
+(e.g. fixes, consumer self-service), each with a reason.
+
 The result changes on its own as the window moves: a bad day leaves the 4-week window 28 days
 later, and the budget it used comes back.
 

@@ -55,6 +55,23 @@ the worst state of its SLOs. Every SLO dashboard shows it.
   - the cause was another team's service *and that team has frozen its own changes*, or
   - the budget was used by traffic outside the SLO's scope (load tests, security scans).
 
+## What the freeze covers
+
+`<For this service: the types of change that are frozen and those that continue, each with a reason.>`
+
+**Frozen**
+
+| Type | Includes | Reason |
+|---|---|---|
+| `<e.g. Feature delivery>` | `<e.g. controller and workflow code>` | `<…>` |
+
+**Continues**
+
+| Type | Includes | Reason |
+|---|---|---|
+| Fixes | Urgent fixes and security patches | Department default |
+| `<e.g. Consumer self-service>` | `<…>` | `<…>` |
+
 ## Big incidents
 
 - An incident that uses **more than 20% of the budget** in 4 weeks gets a post-incident review with at least one high-priority action item.

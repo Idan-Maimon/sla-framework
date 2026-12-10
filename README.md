@@ -24,7 +24,7 @@ fill it in, a peer architect and the on-call lead review it, and the department 
 
 | Step | Question it answers | Output |
 |---|---|---|
-| **1. Create the SLO document** | Who uses the service, and what do we measure? | Service overview, requirements (R1…), ≤ 5 SLIs (S1…) |
+| **1. Create the SLO document** | Who uses the service, and what do we measure? | Service overview, requirements (R1…), ≤ 5 SLIs grouped by requirement |
 | **2. Build and measure for SLO targets** | What target is good enough? | Working measurement, SLO targets over a 4-week rolling window, error budgets, rationale, **error budget policy** |
 | **3. Send for approval** | Are the targets sound, and can the people who run the service meet them? | Approved **SLO document** + **error budget policy** |
 | **4. Watch** | Are we on track right now? | Dashboard + error budget alerts |

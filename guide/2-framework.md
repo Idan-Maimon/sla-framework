@@ -53,7 +53,7 @@ flowchart LR
 
 | Step | Input | Activities | Output | Owner | Done when |
 |---|---|---|---|---|---|
-| **1. Create the SLO document** | The service, its users | Users, requirements, diagram, choose ≤ 5 SLIs | Service overview, SLI table (S1…) with specifications | Authors | Overview complete; ≤ 5 SLIs, each with a specification; left-out candidates listed with a reason |
+| **1. Create the SLO document** | The service, its users | Users, requirements, diagram, choose ≤ 5 SLIs | Service overview, SLI tables (one per group), each SLI written out | Authors | Overview complete; ≤ 5 SLIs, each saying what is measured and why; left-out candidates listed with a reason |
 | **2. Build and measure for SLO targets** | SLI table | Build the measurement, measure 4 weeks, round down, check requirement and dependencies | Targets, error budgets, rationale, caveats, error budget policy | Authors | Every row has a working query, a target, a window, a budget and a rationale |
 | **3. Send for approval** | Filled-in SLO document and policy | Reviewers confirm; approver approves | Approved documents, revisit date | Department manager | Both documents approved, with names and dates |
 | **4. Watch** | Approved SLOs | Dashboard, budget alerts, weekly check | Live dashboard and alerts | On-call | Dashboard and alerts live; on-call knows what they mean |
@@ -97,35 +97,37 @@ Steps 4 and 5 are a loop: watch, review, update the document, watch again.
    Typically **R1 Provision**, **R2 Modify**, **R3 Upgrade** and **R4 Decommission**. Ask users
    which ones matter most to them.
 5. Draw a **simple diagram**: main components, how requests flow, and the critical dependencies.
-6. Decide **what to measure**. Each row of the SLI table has a **category**: either a
-   **requirement**, or **Availability** for the service while it runs. Each category raises two
-   questions, and each question is one candidate SLI:
+6. Decide **what to measure**. The SLIs are grouped: one **group** per requirement (e.g. VM
+   provisioning, VM modification), plus one group for the service **while it runs**. Each SLI in a
+   group has one of two **categories**:
 
-   | Category | Question 1 | Question 2 |
+   | Category | For a requirement | While the service runs |
    |---|---|---|
-   | A requirement (R1 Provision, R2 Modify, R3 Upgrade, R4 Decommission) | **Did it work?** | **How long did it take?** |
-   | Availability | **Uptime:** is it up? | **Response time:** is it fast? |
+   | **Availability** | Did it work? | Is it up? |
+   | **Latency** | How long did it take? | Is it fast? |
 
    For a VM service:
 
-   | Category | SLI | Good ÷ total |
+   | Group | Category | Good ÷ total |
    |---|---|---|
-   | R1 Provision | Success | VM creates that reached Running ÷ valid creates |
-   | R1 Provision | Speed | VM creates Running within 5 min ÷ valid creates |
-   | R2 Modify | Success | changes applied ÷ valid changes |
-   | R2 Modify | Speed | changes applied within 2 min ÷ valid changes |
-   | R3 Upgrade | Success | upgrades with no manual step ÷ all upgrades |
-   | R3 Upgrade | Duration | upgrades done within 1.5 h ÷ all upgrades |
-   | R4 Decommission | Success | deletes completed and freed ÷ all deletes |
-   | Availability | Uptime | minutes VMs are reachable ÷ minutes they should run |
-   | Availability | Response time | disk I/O faster than 10 ms ÷ all I/O |
+   | VM provisioning | Availability | VM creates that reached Running ÷ valid creates |
+   | VM provisioning | Latency | VM creates Running within 5 min ÷ valid creates |
+   | VM modification | Availability | changes applied ÷ valid changes |
+   | VM modification | Latency | changes applied within 2 min ÷ valid changes |
+   | Platform upgrade | Availability | upgrades with no manual step ÷ all upgrades |
+   | Platform upgrade | Latency | upgrades done within 1.5 h ÷ all upgrades |
+   | VM decommission | Availability | deletes completed and freed ÷ all deletes |
+   | Running VMs | Availability | minutes VMs are reachable ÷ minutes they should run |
+   | Running VMs | Latency | disk I/O faster than 10 ms ÷ all I/O |
 
-7. **Choose five or fewer rows** where users hurt most when they fail, and that happen often enough
-   to measure. Give each an ID: **S1**, **S2**… List the others under *Left out, for now*, with a reason.
-   > VM service: *S1 Provision success · S2 Provision speed · S3 Availability uptime*. Decommission rarely hurts anyone → later.
-8. Write each SLI's **specification** in plain words: *"proportion of VM create requests that reach
-   Running within 5 min"*. For "how long" SLIs, consider **two thresholds**, one for typical
-   requests and one for the slow tail (e.g. 90% < 2 min **and** 99% < 5 min).
+7. **Choose five or fewer SLIs** where users hurt most when they fail, and that happen often enough
+   to measure. List the others under *Left out, for now*, with a reason.
+   > VM service: *VM provisioning availability and latency · Running VMs availability*. Decommission rarely hurts anyone → later.
+8. Write each **SLI** in plain words: what is measured, and **why** it matters to users: *"The
+   proportion of VM create requests that reach Running within the threshold. Why: teams wait for
+   the VM before they can start work."* The **SLO** column holds the target. For latency SLIs,
+   consider **two thresholds**, one for typical requests and one for the slow tail
+   (e.g. *90% within 2 min · 99% within 5 min*).
 
 **Tip:** ask 2–3 users *"tell me about the last time this service let you down"*. Their answers
 show which requirements matter and how much delay or failure they will tolerate.
@@ -136,11 +138,11 @@ are checked by pipeline checks and architecture reviews. See the
 
 ### Step 2 — Build and measure for SLO targets
 
-**Fills in:** SLI implementation and SLO targets · Rationale · Error budget · Clarifications and caveats ·
+**Fills in:** how each SLI is measured and its SLO target · Rationale · Error budget · Clarifications and caveats ·
 the [error budget policy](../templates/error-budget-policy.md) · **Owner:** authors
 
-1. **Build the measurement** for each SLI and write its **implementation**: *"from metric X in
-   Prometheus, ÷ metric Y, excluding quota rejections"*.
+1. **Build the measurement** for each SLI and add **how it is measured** to the SLI: *"Measured
+   from metric X in Prometheus ÷ metric Y, excluding quota rejections"*.
    - **Use data you already have.** If logs exist today but probes would take weeks to build, use
      the logs. You can improve the measurement later.
    - **Rare requirements** (upgrade, decommission) produce few events, so one failure swings the
@@ -157,7 +159,11 @@ the [error budget policy](../templates/error-budget-policy.md) · **Owner:** aut
 8. **Write the rationale, honestly.** If a target was chosen rather than measured, say so; it tells
    future readers where better evidence is needed.
 9. Write the **clarifications and caveats**: what the measurement misses and what is excluded.
-10. Fill in the **error budget policy**. The template holds the department defaults; only the blanks need filling.
+   Planned maintenance in a window the consumer chose (e.g. node reboots during their upgrade
+   window) is excluded until the window closes. Maintenance whose timing the service decides counts.
+10. Fill in the **error budget policy**. The template holds the department defaults; only the blanks
+    need filling. Add **what the freeze covers** for your service: one table of the change types
+    that are frozen and one of those that continue, each with a reason.
 
 **Current performance is a starting point.** If users need better than today, record it as an
 **aspirational SLO** (Step 5) rather than setting a target you'll miss every day.
@@ -225,7 +231,8 @@ authors adjust and resend.
 **Owner:** authors, approved by the department manager · **When:** after about a quarter (3 monthly reviews) of met, stable SLOs
 
 1. Fill in the one-page **[SLA template](../templates/sla.md)**.
-2. Set each SLA target **looser than the SLO**: about half a "nine" (SLO 99.5% → SLA 99%).
+2. Set each SLA target **looser than the SLO**: about half a "nine" (SLO 99.5% → SLA 99%). For
+   latency, write the percentage and the threshold together in the target: *97% within 5 min*.
 3. Add the **shared responsibility** (what the service owns, and what the consumer designs for,
    e.g. active-active across sites), **severities** (breaking the SLA is Sev-1, downtime within it
    is Sev-2), support hours and response times, planned maintenance, exclusions, and what happens

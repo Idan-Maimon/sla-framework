@@ -654,7 +654,7 @@
         <div class="cols">
           <div class="col"><h4>Who does it</h4><div class="chips"><span class="chip r-arc">Architect</span><span class="chip r-so">Team leader</span></div><p class="hint">interview <span class="chip r-usr sm">Users</span></p></div>
           <div class="arrow2">➜</div>
-          <div class="col"><h4>Produces</h4><div class="chips"><span class="doc">Service overview</span><span class="doc">Requirements (R1…)</span><span class="doc">≤ 5 SLIs (S1…)</span></div></div>
+          <div class="col"><h4>Produces</h4><div class="chips"><span class="doc">Service overview</span><span class="doc">Requirements (R1…)</span><span class="doc">≤ 5 SLIs, grouped</span></div></div>
           <div class="arrow2">➜</div>
           <div class="col"><h4>Approved by</h4><div class="chips"><span class="none">No sign-off yet</span></div><p class="hint">approved at Step 3</p></div>
         </div>
@@ -746,7 +746,7 @@
         <p class="eg"><b>KubeVirt platform:</b> 99.9% of requests to a tenant's cluster API succeed, over 4 weeks.</p></div>
       <div class="card"><h3>Error budget policy</h3><p class="big">Template</p>
         <p>Agreed in advance: what the team does when the allowed failure is used up.</p>
-        <p class="eg"><b>KubeVirt platform:</b> budget gone → hub and KV cluster upgrades freeze; tenants can still create and scale clusters.</p></div>
+        <p class="eg"><b>KubeVirt platform:</b> budget gone → feature delivery and platform upgrades freeze; tenant self-service continues.</p></div>
       <div class="card"><h3>SLA</h3><p class="big">1 page</p>
         <p>The promise to tenants. Looser than the SLO, published after about a quarter of meeting it.</p>
         <p class="eg"><b>KubeVirt platform:</b> you choose your worker upgrade window; workers never fall more than two minor versions behind.</p></div>
