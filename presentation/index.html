@@ -369,48 +369,6 @@
     </aside>
   </section>
 
-  <!-- 3. Our SLA: a commitment of effort -->
-  <section>
-    <h2>Our SLA: a commitment of effort</h2>
-    <p class="statement" style="font-size:0.8em;color:var(--navy);margin-bottom:0.8em">Our SLA tells the organisation <b>how much effort we invest in reliability, and when</b>.</p>
-    <div class="cards">
-      <div class="card"><h3>How much</h3>
-        <p class="lead">The SLO and its error budget</p>
-        <p>The reliability we commit to deliver, per service, measured from the user's side.</p></div>
-      <div class="card"><h3>When</h3>
-        <p class="lead">The decision tree</p>
-        <p>Yellow: reliability work moves up. Red: changes freeze and the team works on reliability until the service recovers.</p></div>
-      <div class="card navy"><h3>If we miss it</h3>
-        <p class="lead">Explanation, plan, escalation</p>
-        <p>A written explanation and fix plan within 5 business days. Two missed months go to the department manager.</p></div>
-    </div>
-    <p class="small" style="margin-top:0.8em">Commercial SLAs pay credits. Ours commits engineering time to reliability.</p>
-    <aside class="notes">
-      An internal SLA is about effort: how much reliability we commit to, and when that work takes priority over
-      features. The currency is engineering time and priority, backed by the error budget policy the department
-      manager approved.
-    </aside>
-  </section>
-
-  <!-- 2. Why it matters to us -->
-  <section>
-    <h2>Why it matters to us</h2>
-    <div class="cards">
-      <div class="card navy"><h3>Decide where the work goes</h3>
-        <p>The error budget shows every manager, per service, whether the team ships features or fixes reliability. Data, not opinion.</p></div>
-      <div class="card"><h3>Shared responsibility</h3>
-        <p>We build every cluster across three zones, with self-healing worker nodes and a self-service API. Applications that need close to 100% run active-active across sites.</p>
-        <p class="small">Downtime within the SLA is Sev-2. Breaking the SLA is Sev-1.</p></div>
-      <div class="card"><h3>Targets based on facts</h3>
-        <p>Every SLO and SLA comes from what users need, what our dependencies provide, and what we measure.</p></div>
-    </div>
-    <aside class="notes">
-      Mainly: the error budget is a tool for managers to decide where the work is focused.
-      Second: the SLA defines a shared responsibility and sets the severity of an incident.
-      Third: targets are reasoned from requirements, dependencies and data.
-    </aside>
-  </section>
-
   <!-- 3. Four words -->
   <section>
     <h2>Four words</h2>
@@ -803,20 +761,20 @@
 
   <!-- 7. Example -->
   <section>
-    <h2>Example — VM-as-a-Service</h2>
+    <h2>Example — Cluster-as-a-Service</h2>
     <table>
-      <thead><tr><th>ID</th><th>Category</th><th>SLI</th><th>Measured</th><th>SLO</th><th>SLA</th></tr></thead>
+      <thead><tr><th>Group</th><th>Category</th><th>SLI</th><th>Measured</th><th>SLO</th><th>SLA</th></tr></thead>
       <tbody>
-        <tr><td>S1</td><td>R1 Provision</td><td>Success: reached Running</td><td>99.71%</td><td>99.5%</td><td>—</td></tr>
-        <tr><td>S2</td><td>R1 Provision</td><td>Speed: Running within 5 min</td><td>99.29%</td><td>99%</td><td>97%</td></tr>
-        <tr><td>S2</td><td>R1 Provision</td><td>Speed: Running within 2.5 min</td><td>p90 = 2 m 10 s</td><td>90%</td><td>—</td></tr>
-        <tr><td>S3</td><td>Availability</td><td>Uptime: VM reachable</td><td>99.71%</td><td>99.5%</td><td>99%</td></tr>
+        <tr><td>Running clusters</td><td>Availability</td><td>Cluster API requests succeed</td><td>99.95%</td><td>99.9%</td><td>99.5%</td></tr>
+        <tr><td>Cluster provisioning</td><td>Latency</td><td>Cluster ready within the threshold</td><td>p90 = 48 min · 99.4% within 120 min</td><td>90% within 60 min · 99% within 120 min</td><td>95% within 120 min</td></tr>
+        <tr><td>NodePool modification</td><td>Latency</td><td>Added workers Ready within the threshold</td><td>97.2% within 30 min</td><td>95% within 30 min</td><td>90% within 30 min</td></tr>
+        <tr><td>Control-plane upgrade</td><td>Latency</td><td>Upgrade done without manual intervention within the threshold</td><td>97% within 1 h</td><td>95% within 1 h</td><td>90% within 1 h</td></tr>
       </tbody>
     </table>
-    <p class="small" style="margin-top:1em">Dependencies (cluster × storage × network) cap uptime at ≈ 99.75% → 99.9% not realistic today<br><em>Illustrative numbers</em></p>
+    <p class="small" style="margin-top:1em">Hosted OpenShift clusters on KubeVirt · measured, rounded down to the SLO, SLA looser still<br><em>Illustrative numbers</em></p>
     <aside class="notes">
-      Shows the flow: measure, round down to SLO, SLA looser still. The dependency check turned an unrealistic
-      target into a visible investment decision instead of a broken promise.
+      Hosted clusters on KubeVirt, across three zones. One SLI from each group. Shows the flow: measure,
+      round down to the SLO, and set the SLA looser still. Illustrative numbers.
     </aside>
   </section>
 

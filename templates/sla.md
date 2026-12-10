@@ -19,10 +19,10 @@
 
 Measured per **calendar month**.
 
-| Commitment | Promise | (Internal SLO, for reference) |
+| Commitment | SLA target | (Internal SLO, for reference) |
 |---|---|---|
-| `<e.g. VM uptime>` | `<99%>` | `<99.5%>` |
-| `<e.g. VM ready within 5 min>` | `<97% of requests>` | `<99%>` |
+| `<e.g. Your VM is up>` | `<99% of the time>` | `<99.5%>` |
+| `<e.g. A new VM is running>` | `<97% within 5 min>` | `<99% within 5 min>` |
 
 Live status: `<dashboard link>` · Monthly report: `<where>`
 

@@ -144,7 +144,7 @@ the [error budget policy](../templates/error-budget-policy.md) · **Owner:** aut
    - **Use data you already have.** If logs exist today but probes would take weeks to build, use
      the logs. You can improve the measurement later.
    - **Rare requirements** (upgrade, decommission) produce few events, so one failure swings the
-     percentage. Use a longer window (a quarter) or a canary that exercises them regularly.
+     percentage. Use a longer window (a quarter).
 2. **Measure 4 weeks** of each SLI. For a new service, run it (or a probe against it) for 4 weeks
    first. If you must set a target before you have data, write *"ad hoc — no data yet"* in the rationale.
 3. **Round down** to a sensible number: that's your **starter SLO**.

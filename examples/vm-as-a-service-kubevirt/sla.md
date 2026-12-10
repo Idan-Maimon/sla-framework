@@ -18,10 +18,10 @@ Self-service Linux and Windows virtual machines on the shared OpenShift platform
 
 Measured per calendar month.
 
-| Commitment | Promise | (Internal SLO) |
+| Commitment | SLA target | (Internal SLO) |
 |---|---|---|
 | Your VM is up and reachable | 99% of the time | 99.5% |
-| A new VM is running within 5 minutes | 97% of requests | 99% |
+| A new VM is running | 97% within 5 min | 99% within 5 min |
 
 Live status: *VM-as-a-Service SLO dashboard* · Monthly report: service catalog page
 

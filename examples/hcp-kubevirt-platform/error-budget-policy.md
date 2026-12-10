@@ -19,19 +19,27 @@ VMs across three zones. The platform team changes the platform often: hub, KV an
 upgrades, workflow and controller releases, and inventory changes. Tenants change their own
 clusters through GitOps.
 
-## What "freeze" means for this service
+## What the freeze covers
 
 The default policy freezes "changes and releases". For this platform:
 
-| Frozen when the budget is gone | **Not** frozen |
-|---|---|
-| Platform releases: workflow and controller code, catalog changes | Urgent fixes and security patches (default) |
-| Hub (MCE), KV cluster and seed cluster upgrades | **Tenant-initiated changes**: creating, scaling and upgrading their own clusters through the catalog. The freeze protects tenants and does not block them. |
-| Changes to warm-pool or inventory settings, unless the change is the fix | Worker rolls forced by the **version-skew deadline**, treated like security patches. Missing the deadline would push clusters out of support. |
-| New tenant onboarding waves (single tenants still allowed) | Capacity additions (new KV cluster, more servers). They add capacity and do not change how the platform behaves. |
+**Frozen**
 
-**Reason:** most of the platform's risk comes from its own changes. Tenant changes go through the
-same automation the SLOs measure, so blocking them would hurt users without making anything safer.
+| Type | Includes | Reason |
+|---|---|---|
+| Feature delivery | Workflow and controller code, catalog changes | Most of the platform's risk comes from its own changes |
+| Platform upgrades | Hub (MCE), KV cluster and seed cluster upgrades | Same |
+| Configuration changes | Warm-pool and inventory settings, unless the change is the fix | Same |
+| Tenant onboarding | Onboarding waves. Single tenants continue. | Waves add load and risk at once |
+
+**Continues**
+
+| Type | Includes | Reason |
+|---|---|---|
+| Fixes | Urgent fixes and security patches | Department default |
+| Tenant self-service | Creating, scaling and upgrading their own clusters through the catalog | Goes through the same automation the SLOs measure. The freeze protects tenants and keeps them working. |
+| Mandatory upgrades | Worker rolls forced by the version-skew deadline, treated like security patches | Missing the deadline would push clusters out of support |
+| Capacity | New KV cluster, more servers | Adds capacity and keeps the platform's behaviour the same |
 
 ## Who caused it: the dependency rule
 
@@ -45,19 +53,13 @@ then still:
 - adds the incident to that team's dependency review, and
 - checks whether the dependency can be made less critical (default rule).
 
-## Canary cluster
-
-- Failures seen **only** on the canary cluster that came from **deliberate fault injection** do not consume budget.
-- A failure on the canary that would have hit tenants **does** count. That is what the canary is for.
-- A failed upgrade on the canary **blocks rolling that upgrade to tenants** until it passes, whatever the budget level.
-
 ## Big incidents (addition)
 
 In addition to the default 20% rule:
 - **Zone loss.** Any event that takes down a whole zone (KV cluster, seed cluster or storage) gets
   a post-incident review, even if the budget impact was small. Surviving zone loss is the core design promise.
 - **Empty warm pool.** If a pool is empty when a tenant request arrives, the incident is reviewed
-  even if no SLO was missed. It is the early warning for S3/S4.
+  even if no SLO was missed. It is the early warning for provisioning and modification latency.
 
 ## Escalation
 

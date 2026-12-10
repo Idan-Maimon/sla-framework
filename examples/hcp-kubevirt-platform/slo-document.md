@@ -35,8 +35,8 @@ Tenants have read-only access and change their clusters through GitOps or the se
 | R4 | Decommission | Delete the cluster and free its resources |
 
 Between requirements, tenants also need the cluster to **stay available**: the cluster API answers
-(deploy, GitOps sync, `oc get`) and worker nodes keep running. This is the **Availability** category
-in the SLI table.
+(deploy, GitOps sync, `oc get`) and worker nodes keep running. This is the **Running clusters**
+group in the SLI tables.
 
 ```mermaid
 flowchart LR
@@ -57,92 +57,87 @@ flowchart LR
 
 | Dependency | Needed for | Owner | Has an SLO? |
 |---|---|---|---|
-| Customer MCE (hub) | S1 (hosts the control planes), R1/R2/R3 | Platform team | Not yet (internal) |
-| KV clusters (one per zone) | S2, R2 | Platform team | Not yet (internal) |
+| Customer MCE (hub) | API availability (hosts the control planes), R1/R2/R3 | Platform team | Not yet (internal) |
+| KV clusters (one per zone) | Worker availability, R2 | Platform team | Not yet (internal) |
 | Seed cluster (one per zone) | KV control planes. Running VMs continue if it fails, but no scaling or upgrade in that zone. | Platform team | Not yet (internal) |
-| Shared storage | S2 (live migration), etcd | Storage team | **Needed** |
+| Shared storage | Worker availability (live migration), etcd | Storage team | **Needed** |
 | DC network | All | Network team | **Needed** |
-| DNS | S1 (API endpoints), R1 (Redfish) | Network/DNS team | **Needed** |
-| Identity provider | S1 login (soft: existing tokens keep working) | IAM team | **Needed** |
+| DNS | API availability (API endpoints), R1 (Redfish) | Network/DNS team | **Needed** |
+| Identity provider | API login (soft: existing tokens keep working) | IAM team | **Needed** |
 | Git + ArgoCD, Temporal | R1/R2/R3 (changes only, not runtime) | Platform team | Not yet (internal) |
-| Warm pool / Inventory Controller | R1/R2 speed. By design it is never in the request path. | Platform team | Not yet (internal) |
+| Warm pool / Inventory Controller | R1/R2 latency. By design it is never in the request path. | Platform team | Not yet (internal) |
 | OCP release registry | R3 | External (Red Hat) | Public |
 
 ## SLIs and SLOs
 
-Window: **4-week rolling** for S1 and S2. **Rolling quarter** for S3 to S5, because provisions,
-scale-ups and upgrades are low-volume events and a 4-week ratio would swing on a single failure.
+Window: **4-week rolling** for Running clusters. **Rolling quarter** for Cluster provisioning,
+NodePool modification and Control-plane upgrade, because these are low-volume events and a 4-week
+ratio would swing on a single failure. All targets are starter values (ad hoc).
 
-| ID | Category | SLI | Specification (plain words) | Implementation (how measured) | Starter SLO (ad hoc) |
-|---|---|---|---|---|---|
-| S1 | Availability | API uptime | Proportion of tenant API requests to the hosted cluster API that succeed | `apiserver_request_total` from each HCP's kube-apiserver (scraped on the Customer MCE): non-5xx ÷ all, excluding 429 throttling caused by the tenant. **Plus** a blackbox probe of `/readyz` on every HC API endpoint every 30 s, from outside the hub, so that DNS and network failures are counted too. | **99.9%** |
-| S2 | Availability | Worker uptime | Proportion of worker-node-minutes in which a node that should be Ready is Ready | `kube_node_status_condition{condition="Ready",status="true"}` per HC, summed over node-minutes ÷ expected node-minutes. **Excluded:** a node drained by a NodePool roll the tenant scheduled (upgrade window, `maxUnavailable: 1`), and nodes being removed by a scale-down. | **99.5%** |
-| S3 | R1 Provision | Speed | Proportion of valid provision requests where the HC is Available with all three NodePools at the requested size within the threshold | Request time from the catalog/Temporal create workflow; done time from `HostedCluster` condition `Available=True` plus all NodePools `ReadyReplicas == Replicas`. Excluded: quota or capacity rejection given to the tenant up front, and invalid specs. | **90% within 60 min · 99% within 120 min** |
-| S4 | R2 Modify | Speed | Proportion of NodePool scale-up requests where the new nodes are Ready within the threshold | `update-nodepool` workflow start → NodePool `ReadyReplicas` reaching the new target. Each request counts once. Excluded: requests rejected up front by the pre-flight capacity check. | **95% within 30 min** |
-| S5 | R3 Upgrade | Success | Proportion of upgrade runs (control plane, or one zone of a worker roll) that complete without manual intervention and without breaching S1 during the run | Upgrade workflow outcome + HostedCluster/NodePool version conditions. A run counts as bad if it needed a human step, ended in the DLQ, or S1 burned more than 2% of its budget during the run. | **95%** |
+### Running clusters
+
+| Category | SLI | SLO |
+|---|---|---|
+| Availability | **API.** The proportion of tenant API requests to the hosted cluster API that succeed. Measured from `apiserver_request_total` on each HCP's kube-apiserver (scraped on the Customer MCE): non-5xx ÷ all, excluding 429 throttling caused by the tenant. **Plus** a blackbox probe of `/readyz` on every HC API endpoint every 30 s, from outside the hub, so that DNS and network failures are counted too. *Why: every tenant action (deploy, GitOps sync, `oc get`) goes through the API, so a failed API call is the most direct pain a tenant feels.* | 99.9% |
+| Availability | **Workers.** The proportion of worker-node-minutes in which a node that should be Ready is Ready. Measured from `kube_node_status_condition{condition="Ready",status="true"}` per HC, summed over node-minutes ÷ expected node-minutes. **Excluded:** a node drained by a NodePool roll the tenant scheduled (`maxUnavailable: 1`), only while the tenant's upgrade window is open; a node still not Ready when the window closes counts from then on. Nodes being removed by a scale-down are also excluded. *Why: tenant workloads run on the workers, so a node that is not Ready takes away capacity the tenant is counting on.* | 99.5% |
+
+### Cluster provisioning
+
+| Category | SLI | SLO |
+|---|---|---|
+| Availability | The proportion of valid provision requests that end with the HC Available and all three NodePools at the requested size. Measured from the catalog/Temporal create workflow outcome and the `HostedCluster` condition `Available=True` plus all NodePools `ReadyReplicas == Replicas`. Excluded: quota or capacity rejection given to the tenant up front, and invalid specs. *Why: a failed provision leaves the tenant with no cluster at all.* | 99% |
+| Latency | The proportion of valid provision requests where the HC is Available with all three NodePools at the requested size within the threshold. Measured from the request time in the create workflow to the same done condition as above. Same exclusions. *Why: tenants plan their projects around how long a new cluster takes.* | 90% within 60 min · 99% within 120 min |
+
+### NodePool modification
+
+| Category | SLI | SLO |
+|---|---|---|
+| Availability | The proportion of nodes requested in scale-ups that become Ready. Measured from the `update-nodepool` workflow: new target − old size = nodes requested; NodePool `ReadyReplicas` reaching the target = nodes delivered. Excluded: requests rejected up front by the pre-flight capacity check. *Why: a node that never arrives is capacity the tenant asked for and does not have.* | 99% |
+| Latency | The proportion of scale-up requests where the new nodes are Ready within the threshold. Measured from `update-nodepool` workflow start to NodePool `ReadyReplicas` reaching the new target. Each request counts once. Same exclusions. *Why: tenants scale up when they need capacity now, e.g. for a load peak.* | 95% within 30 min |
+
+### Control-plane upgrade
+
+| Category | SLI | SLO |
+|---|---|---|
+| Latency | The proportion of control-plane upgrade runs that complete without manual intervention within 1 hour. Measured from the upgrade workflow outcome and the `HostedCluster` version conditions. A run counts as bad if it needed a human step, ended in the DLQ, or took longer than 1 hour. *Why: the platform runs control-plane upgrades for every tenant, so an upgrade that stalls or needs a person does not scale to the fleet.* | 95% within 1 h |
 
 **Left out, for now:**
 
-| Category | SLI | Why |
-|---|---|---|
-| R3 Upgrade | Duration | Five rows is the workbook's maximum; upgrade success matters more to tenants today. Candidate threshold: 90% of runs within 1.5 h. |
-| R4 Decommission | Success | Low user pain. |
-| Availability | API response time | E.g. 99% of non-watch requests < 1 s. Add once S1 is stable. |
-| Availability | Live-migration transparency | No reliable measurement yet. |
-
-### Canary cluster
-
-Tenant provisions, scale-ups and upgrades are rare, so the platform runs **one canary hosted
-cluster** of its own. Each day it scales a NodePool up and down, and each week it is recreated. It
-runs every upgrade first. This gives S3 to S5 a steady flow of events and catches breakage before
-tenants do. Canary events are reported separately and also included in the SLIs.
-
-## Rationale
-
-- **All targets are ad hoc. No production data exists yet.** Replace them with measured values,
-  rounded down (Step 2), after 4 weeks of data (S1/S2) or one quarter (S3–S5). Lab benchmarks
-  from the OpenShift benchmarking work, which serve quality goal SC2 (Predictability), are the
-  first evidence for the S3/S4 thresholds.
-- **S1 at 99.9%.** Each control plane runs 3 API servers and 3 etcd members across 3 zones
-  (2-of-3 quorum), on a hub stretched across those zones. The design is meant to survive a full zone loss.
-- **S2 at 99.5%, lower than S1.** A single worker sits in one zone, on one KV cluster, and
-  depends on storage and network. Hypervisor maintenance uses live migration and should not count
-  against it. A failed KV cluster or storage outage in a zone does count.
-- **S3/S4 thresholds** assume the warm pool is not empty. Because the pool removes VM build
-  time from the request path, an empty pool is a real user-facing failure and is counted.
-- **Dependency check: incomplete.** Storage, network, DNS and identity do not publish SLOs yet.
-  Assuming 99.9% each for the hard runtime dependencies, one zone's worker ceiling is about
-  0.999 × 0.999 × (KV + own components), which is below 99.8%. That supports 99.5% for S2.
-  **Caution (workbook):** three zones do not make S1 = 1 − (0.001)³. All zones share the hub,
-  the network core, DNS, Git and the release process, so zone redundancy is not independent.
+| Group | Category | SLI | Why |
+|---|---|---|---|
+| Decommission | Availability | Deletes completed and resources freed | Low user pain. |
+| Running clusters | Latency | API response time | E.g. 99% of non-watch requests < 1 s. Add once API availability is stable. |
+| Running clusters | Availability | Live-migration transparency | No reliable measurement yet. |
 
 ## Error budget
 
-| ID | SLO | Window | Budget |
+| SLI | SLO | Window | Budget |
 |---|---|---|---|
-| S1 | 99.9% API uptime | 4 weeks | 0.1% of requests (≈ 40 min of full outage) |
-| S2 | 99.5% worker uptime | 4 weeks | 0.5% of node-minutes (≈ 3 h 22 min per node) |
-| S3 | 90% provisions within 60 min | Quarter | 10% of provisions |
-| S3 | 99% provisions within 120 min | Quarter | 1% of provisions |
-| S4 | 95% scale-ups within 30 min | Quarter | 5% of scale-ups |
-| S5 | 95% upgrades without manual intervention | Quarter | 5% of upgrade runs |
+| API availability | 99.9% | 4 weeks | 0.1% of requests (≈ 40 min of full outage) |
+| Worker availability | 99.5% | 4 weeks | 0.5% of node-minutes (≈ 3 h 22 min per node) |
+| Provisioning availability | 99% | Quarter | 1% of provisions |
+| Provisioning latency | 90% within 60 min | Quarter | 10% of provisions |
+| Provisioning latency | 99% within 120 min | Quarter | 1% of provisions |
+| Modification availability | 99% of requested nodes | Quarter | 1% of requested nodes |
+| Modification latency | 95% within 30 min | Quarter | 5% of scale-ups |
+| Control-plane upgrade latency | 95% within 1 h | Quarter | 5% of control-plane upgrade runs |
 
 Response to budget exhaustion: [error budget policy](error-budget-policy.md).
 
 ## Clarifications and caveats
 
-- **Excluded from all SLIs:** canary-only test failures *if* they come from deliberate fault
-  injection, load tests, requests the tenant caused (invalid manifests, quota), and workloads
+- **Excluded from all SLIs:** load tests, requests the tenant caused (invalid manifests, quota), and workloads
   inside tenant clusters (the tenant's own apps).
-- **Planned worker reboots** inside a tenant-chosen upgrade window are excluded from S2. Rolls
-  forced by the version-skew deadline (workers may trail the control plane by at most two minors)
-  are **not** excluded, because the platform decides their timing.
+- **Planned worker reboots** inside a tenant-chosen upgrade window are excluded from worker
+  availability. The exclusion ends when the window closes: a node that is still not Ready counts
+  from then on. Rolls forced by the version-skew deadline (workers may trail the control plane by
+  at most two minors) are **not** excluded, because the platform decides their timing.
 - **Seed cluster failure** stops scale and upgrade in one zone but not running workers. It shows up
-  in S4/S5, not S2. That is intended.
+  in NodePool modification, not worker availability. That is intended.
 - **Known measurement gaps:**
-  - S3/S4 need the request timestamp recorded by the provision/scale workflow.
-  - S2 needs worker-node metrics from every hosted cluster in central monitoring.
-  - The "S1 budget burned during an upgrade" condition in S5 needs a recording rule that joins the upgrade run to the S1 burn.
+  - Provisioning and modification need the request timestamp and the requested size recorded by
+    the provision/scale workflow.
+  - Worker availability needs worker-node metrics from every hosted cluster in central monitoring.
 - **Idea for later reviews:** per-tenant SLO tracking (the workbook's "bucketing" idea, i.e. how many tenants are inside SLO).
 
 ## Change log

@@ -21,12 +21,12 @@ workloads through GitOps, and request clusters, scaling and upgrades through the
 
 Measured per calendar month. Targets will sit **below** the internal SLOs (framework default: about half a "nine").
 
-| Commitment | Promise | (Internal SLO) |
+| Commitment | SLA target | (Internal SLO) |
 |---|---|---|
-| Your cluster API is available | `TBD after provisional quarter` | 99.9% (ad hoc) |
-| Your worker nodes are up | `TBD` | 99.5% (ad hoc) |
-| A new cluster is ready within `<X>` min | `TBD` | 90% / 60 min · 99% / 120 min (ad hoc) |
-| Added workers are ready within `<X>` min | `TBD` | 95% / 30 min (ad hoc) |
+| Your cluster API is available | `TBD after provisional quarter` | 99.9% |
+| Your worker nodes are up | `TBD` | 99.5% |
+| A new cluster is ready | `TBD` | 90% within 60 min · 99% within 120 min |
+| Added workers are ready | `TBD` | 95% within 30 min |
 
 Live status: `<SLO dashboard>` · Monthly report: `<service catalog page>`
 
@@ -58,6 +58,7 @@ enablement team is the first contact for workload and GitOps questions.
 
 ## Not covered
 
+- Worker reboots during an upgrade window you chose, while the window is open
 - Your applications and workloads inside the cluster
 - Problems caused by changes applied outside GitOps, or by manifests that violate platform policies
 - Outages caused by deferring a mandatory worker upgrade past its deadline
